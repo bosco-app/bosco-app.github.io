@@ -20,7 +20,7 @@
   /* Surfaces and text */
   --bosco-bg: #F6F8F4;                 /* Dew — page and app background */
   --bosco-surface: #FFFFFF;            /* White — cards, sheets */
-  --bosco-text: #103A2C;               /* Forest — all text and headings; dark bands and footers */
+  --bosco-text: #103A2C;               /* Forest — all text and headings; dark bands and footers (the families page's footer: Lake) */
   --bosco-text-muted: #4E6159;         /* Moss — secondary text (6.6:1) */
   --bosco-border: #DCE5DF;             /* Mist — lines, dividers, input borders */
 
@@ -28,6 +28,7 @@
   --bosco-sky-tint: #EAF3FF;           /* Cloud — parent panels, info boxes, table headers */
   --bosco-sprout-tint: #EDF9E2;        /* Mint — kid panels, "lessons learned" boxes */
   --bosco-forest-2: #164A38;           /* Forest 2 — cards that sit on a Forest band */
+  --bosco-lake: #14335D;               /* Lake — the families page's footer, its one dark band: as deep as Forest, in blue (white text 12.6:1) */
 
   /* Status (never decoration) */
   --bosco-success: #23803A;            /* Leaf — money in, goal reached */

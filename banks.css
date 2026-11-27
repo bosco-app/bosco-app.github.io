@@ -18,6 +18,8 @@
   --mood-line: var(--bosco-text-muted);                  /* Moss */
   --mood-tint: var(--bosco-sprout-tint);                 /* Mint */
   --mood-panel: var(--bosco-bg);                         /* Dew on white … */
+  --mood-dark: var(--bosco-text);                        /* Forest: the footer */
+  --mood-dark-ink: var(--bosco-accent);                  /* Sprout on Forest */
 }
 .band { --mood-panel: var(--bosco-surface); }            /* … and white on a Dew band */
 

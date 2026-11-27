@@ -57,9 +57,10 @@ a { color: var(--mood-action); }
   --depth-float: var(--shadow-1), var(--shadow-3);
 }
 
-/* The page's colour mood (DESIGN.md §6, §14): which brand colours carry the actions, the drawings
-   and the panels. Here the Parents mood of the families page (the blues); the bank page sets the
-   Banks mood (Forest) in banks.css. The same parts, other colours, like the two sides of TWINT's site. */
+/* The page's colour mood (DESIGN.md §6, §14): which brand colours carry the actions, the drawings,
+   the panels and the footer. Here the Parents mood of the families page (the blues, a Lake footer);
+   the bank page sets the Banks mood (Forest) in banks.css. The same parts, other colours, like the
+   two sides of TWINT's site. */
 :root {
   --mood-action: var(--bosco-primary);                   /* buttons, links, kickers, active states, focus */
   --mood-action-contrast: var(--bosco-primary-contrast);
@@ -67,6 +68,8 @@ a { color: var(--mood-action); }
   --mood-line: var(--bosco-secondary);                   /* dotted connectors in drawings */
   --mood-tint: var(--bosco-sky-tint);                    /* small tiles, checked choices, highlight panels */
   --mood-panel: var(--bosco-sky-tint);                   /* panels and stages behind pictures */
+  --mood-dark: var(--bosco-lake);                        /* the page's one dark band: the footer (Lake) */
+  --mood-dark-ink: var(--bosco-primary-contrast);        /* the pattern on it: white on the blues (DESIGN.md §4) */
 }
 .stage-blue { --depth-float: var(--shadow-1), var(--shadow-3-on-blue); }   /* the hero: the phone and its pop-ups float over Bosco Blue */
 
@@ -748,10 +751,10 @@ input[type="range"] { width: 100%; height: 32px; margin: 4px 0 10px; accent-colo
 .foot {
   position: relative; isolation: isolate;
   padding: calc(48px + clamp(28px, 3vw, 44px)) 0 clamp(40px, 5vw, 64px);   /* room for the pattern strip above the content */
-  color: var(--bosco-primary-contrast); background: var(--bosco-text);
+  color: var(--bosco-primary-contrast); background: var(--mood-dark);
 }
 .foot > .bosco-pattern {         /* the Bosco pattern as a strip along the top (DESIGN.md §4): one tile tall, never behind text */
-  bottom: auto; height: 48px; --pattern-ink: var(--bosco-accent); --pattern-strength: .13; --pattern-size: 36px;
+  bottom: auto; height: 48px; --pattern-ink: var(--mood-dark-ink); --pattern-strength: .13; --pattern-size: 36px;
 }
 .foot-in { display: grid; grid-template-columns: 1.1fr 1fr 1.4fr; gap: var(--space-5); align-items: start; }
 .foot-logo { height: 34px; width: auto; }
