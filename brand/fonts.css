@@ -1,0 +1,7 @@
+/* =====================================================================
+   Fonts — "Sky & Sprout" (20.11.2026), both free on Google Fonts (SIL Open Font Licence).
+   Outfit  = headings and big numbers (geometric, round o's like the logo's coins)
+   Figtree = body text
+   The font names are set in tokens.css (--font-heading, --font-body).
+   ===================================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap");

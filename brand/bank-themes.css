@@ -1,0 +1,94 @@
+/* =====================================================================
+   Partner-bank themes — the "‹Bank› × Bosco" co-brand look.
+   Each bank overrides ONLY the --bank-* tokens (defaults in tokens.css).
+   Activate one with data-bank="ubs" on <html> or on any element
+   (a scene, a card). JavaScript may set the attribute.
+
+   EXAMPLES, NOT PARTNERS (team decision 26.11.2026, CLAUDE.md rule 9):
+   we are not partnering with any of these banks, and every page that
+   shows one says so (class "concept-note"). Logos and colours are the
+   banks' own, read from their websites on 26.11.2026; sources, the
+   pairings and the trademark note: partners/README.md. Every value here
+   must match the tables there (tools/check.py compares them).
+
+   Roles
+   --bank-name            how the bank writes its name
+   --bank-accent          the bank's colour: fields, buttons, borders
+   --bank-accent-contrast text and icons on the accent
+   --bank-action(-contrast) its main buttons, as on its own website
+   --bank-ink             the bank's dark colour, safe for text on white
+   --bank-tint            a light background in the bank's family
+   --bank-logo-bg         the background its logo is made for
+   --bank-radius          its button corners (the app's buttons, its secure
+                          area); frames and logo tiles stay round for all
+   --bank-card-bg/-fg     the bank half of the kids' card
+   --bank-pair-*          the Bosco style that pairs with the bank: the
+                          card's Bosco half and the app's teen space
+   ===================================================================== */
+[data-bank="bancastato"] {
+  --bank-name: "BancaStato";
+  --bank-accent: #E20D22;
+  --bank-accent-contrast: #FFFFFF;
+  --bank-action: #E20D22;
+  --bank-action-contrast: #FFFFFF;
+  --bank-ink: #171717;
+  --bank-tint: #FEF5F6;
+  --bank-logo-bg: #FFFFFF;
+  --bank-radius: 0px;
+  --bank-card-bg: #FFFFFF;
+  --bank-card-fg: #171717;
+  --bank-pair-bg: var(--bosco-primary);
+  --bank-pair-fg: var(--bosco-primary-contrast);
+  --bank-pair-accent: var(--bosco-accent);
+}
+
+[data-bank="ubs"] {
+  --bank-name: "UBS";
+  --bank-accent: #E60000;
+  --bank-accent-contrast: #FFFFFF;
+  --bank-action: #E60000;
+  --bank-action-contrast: #FFFFFF;
+  --bank-ink: #1C1C1C;
+  --bank-tint: #F4F3EE;
+  --bank-logo-bg: #FFFFFF;
+  --bank-radius: 2px;
+  --bank-card-bg: #1C1C1C;
+  --bank-card-fg: #F9F9F7;
+  --bank-pair-bg: var(--bosco-accent);
+  --bank-pair-fg: var(--bosco-text);
+  --bank-pair-accent: var(--bosco-text);
+}
+
+[data-bank="postfinance"] {
+  --bank-name: "PostFinance";
+  --bank-accent: #FFCC00;
+  --bank-accent-contrast: #004B5A;
+  --bank-action: #001B1F;
+  --bank-action-contrast: #FFFFFF;
+  --bank-ink: #004B5A;
+  --bank-tint: #EEF6F6;
+  --bank-logo-bg: #FFCC00;
+  --bank-radius: 999px;
+  --bank-card-bg: #FFCC00;
+  --bank-card-fg: #004B5A;
+  --bank-pair-bg: var(--bosco-secondary);
+  --bank-pair-fg: var(--bosco-primary-contrast);
+  --bank-pair-accent: var(--bosco-accent);
+}
+
+[data-bank="raiffeisen"] {
+  --bank-name: "Raiffeisen";
+  --bank-accent: #E82025;
+  --bank-accent-contrast: #FFFFFF;
+  --bank-action: #1A1A1A;
+  --bank-action-contrast: #FFFFFF;
+  --bank-ink: #1A1A1A;
+  --bank-tint: #F5F5F5;
+  --bank-logo-bg: #FFFFFF;
+  --bank-radius: 4px;
+  --bank-card-bg: #FFFFFF;
+  --bank-card-fg: #1A1A1A;
+  --bank-pair-bg: var(--bosco-text);
+  --bank-pair-fg: var(--bosco-surface);
+  --bank-pair-accent: var(--bosco-accent);
+}

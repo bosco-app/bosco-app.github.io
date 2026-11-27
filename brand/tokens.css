@@ -1,0 +1,92 @@
+/* =====================================================================
+   Bosco brand tokens — the ONLY place for colours, fonts and shapes.
+   ---------------------------------------------------------------------
+   STATUS: "Sky & Sprout", applied 20.11.2026 (prompt P0.2).
+   Brand book: DESIGN.md (repo root). Spec: 04-prototype/design-inbox/2026-11-20/.
+   Rules:
+   1. Keep the token NAMES. Change only the VALUES.
+   2. Every --bosco-* and --bank-* token must also be in the palette
+      table in brand/README.md — tools/check.py compares the two.
+   3. Pages use var(--token) only. A colour written anywhere else
+      (#hex, rgb(), hsl()) makes tools/check.py fail.
+   ===================================================================== */
+:root {
+  /* Core brand */
+  --bosco-primary: #0066E0;            /* Deep Blue — buttons, links, header on light surfaces (white text 5.3:1) */
+  --bosco-primary-contrast: #FFFFFF;   /* White — text and icons on primary */
+  --bosco-secondary: #0077FF;          /* Bosco Blue — the logo blue: big fields, hero blocks; white text only at 24px+ or bold 19px+ (4.1:1) */
+  --bosco-accent: #A3E46B;             /* Sprout — growth, success, highlights, buttons on blue; always Forest text on it */
+
+  /* Surfaces and text */
+  --bosco-bg: #F6F8F4;                 /* Dew — page and app background */
+  --bosco-surface: #FFFFFF;            /* White — cards, sheets */
+  --bosco-text: #103A2C;               /* Forest — all text and headings; dark bands and footers */
+  --bosco-text-muted: #4E6159;         /* Moss — secondary text (6.6:1) */
+  --bosco-border: #DCE5DF;             /* Mist — lines, dividers, input borders */
+
+  /* Tints and depth */
+  --bosco-sky-tint: #EAF3FF;           /* Cloud — parent panels, info boxes, table headers */
+  --bosco-sprout-tint: #EDF9E2;        /* Mint — kid panels, "lessons learned" boxes */
+  --bosco-forest-2: #164A38;           /* Forest 2 — cards that sit on a Forest band */
+
+  /* Status (never decoration) */
+  --bosco-success: #23803A;            /* Leaf — money in, goal reached */
+  --bosco-warning: #A86200;            /* Honey — limits, reminders */
+  --bosco-danger: #C63A4A;             /* Berry — errors, card frozen; never for nagging */
+
+  /* Two moods in one system */
+  --bosco-kid-accent: #A3E46B;         /* Sprout — child space */
+  --bosco-parent-accent: #0077FF;      /* Bosco Blue — parent space */
+
+  /* Partner bank: the Bosco default ("Other / your bank"). Each example bank
+     overrides these in bank-themes.css, which also explains every role. */
+  --bank-name: "Your bank";
+  --bank-accent: #0066E0;              /* Deep Blue */
+  --bank-accent-contrast: #FFFFFF;     /* White */
+  --bank-action: #0066E0;              /* Deep Blue — main buttons */
+  --bank-action-contrast: #FFFFFF;
+  --bank-ink: #0066E0;                 /* Deep Blue — text-safe on white */
+  --bank-tint: #EAF3FF;                /* Cloud */
+  --bank-logo-bg: #FFFFFF;
+  --bank-radius: 999px;                /* Bosco's pill */
+  --bank-card-bg: #0066E0;             /* kids' card, bank half: Deep Blue */
+  --bank-card-fg: #FFFFFF;
+  --bank-pair-bg: var(--bosco-accent); /* kids' card, Bosco half: Sprout */
+  --bank-pair-fg: var(--bosco-text);
+  --bank-pair-accent: var(--bosco-primary);
+
+  /* Typography (the Google Fonts import is in fonts.css) */
+  --font-heading: "Outfit", system-ui, sans-serif;
+  --font-body: "Figtree", system-ui, sans-serif;
+  --font-size-base: 16px;              /* body in the app */
+  --line-height: 1.5;
+  --font-size-display: 72px;           /* Outfit 800, tracking -0.03em */
+  --font-size-h1: 48px;                /* Outfit 800, tracking -0.02em */
+  --font-size-h2: 32px;                /* Outfit 700 */
+  --font-size-h3: 22px;                /* Outfit 700 */
+  --font-size-body: 18px;              /* Figtree 400 — site, slides, documents */
+  --font-size-small: 15px;             /* Figtree 500 */
+  --font-size-label: 13px;             /* Figtree 700, capitals, tracking +0.08em */
+
+  /* Shape */
+  --radius-s: 12px;
+  --radius-m: 20px;
+  --radius-l: 32px;
+  --radius-pill: 999px;                /* buttons, chips, progress bars */
+
+  /* Space (grid of 4px — "Grids", 09 p14) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+
+  /* Depth — soft and Forest-tinted, never grey-black (DESIGN.md §4, "Depth").
+     Levels: flat field · resting (1) · raised (1 + 2) · floating (1 + 3) · recessed (inset). */
+  --shadow-1: 0 1px 2px rgb(16 58 44 / 0.06), 0 2px 8px rgb(16 58 44 / 0.06);
+  --shadow-2: 0 12px 32px rgb(16 58 44 / 0.10);
+  --shadow-3: 0 22px 44px -12px rgb(16 58 44 / 0.22);   /* floating: the top layer (demo screens, pop-up cards, dialogs); always with --shadow-1 */
+  --shadow-3-on-blue: 0 20px 40px -12px rgb(16 58 44 / 0.42); /* floating on a Bosco Blue field, where a light Forest shadow disappears */
+  --shadow-inset: inset 0 1px 3px rgb(16 58 44 / 0.10); /* recessed: tracks and grooves (page switch, section bar, steppers) */
+}

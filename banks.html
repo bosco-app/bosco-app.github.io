@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="en" data-bank="bancastato">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Bosco for Banks: be the bank a family grows up with</title>
+  <meta name="description" content="Bosco for Banks: a money-skills platform for children aged 10–17 and their parents, offered under your brand as “Bosco × your bank”.">
+  <!-- Every fact on this page and its source: 02-research/website-sources.md (the footnotes and the Sources list were taken off the page, team 26.11.2026) -->
+  <link rel="icon" href="brand/logo/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="brand/logo/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="brand/logo/apple-touch-icon.png">
+  <link rel="stylesheet" href="brand/fonts.css">
+  <link rel="stylesheet" href="brand/tokens.css">
+  <link rel="stylesheet" href="brand/bank-themes.css">
+  <link rel="stylesheet" href="brand/pattern/pattern.css">
+  <link rel="stylesheet" href="brand/partners/kids-card.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="banks.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <meta name="robots" content="noindex">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Icons: round lines, 2px, drawn by us (DESIGN.md §4.8) · the Coin from the logo -->
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M12.5 6.5 18 12l-5.5 5.5"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6.5 9.5 12 15l5.5-5.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5.5 12.5l4 4 9-9"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5.5 12h13"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 16V8.5M8.8 11.5 12 8.3l3.2 3.2"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M3 10h18M7 14.5h4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l7 2.6v5.6c0 4.3-2.9 7.6-7 8.8-4.1-1.2-7-4.5-7-8.8V6.1z"/><path d="M9 12l2.2 2.2 4.3-4.2"/></symbol>
+    <symbol id="i-family" viewBox="0 0 24 24"><circle cx="8.5" cy="8" r="3"/><circle cx="16.5" cy="9.5" r="2.3"/><path d="M3 19.5c.6-3.4 2.8-5.3 5.5-5.3s4.9 1.9 5.5 5.3M14.6 14.3c.6-.2 1.2-.3 1.9-.3 2.3 0 3.9 1.5 4.5 4.3"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3.5 9.5 12 4.5l8.5 5"/><path d="M5.5 10.5V17M10 10.5V17M14 10.5V17M18.5 10.5V17M3.5 19.5h17"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="3"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14.5v2"/></symbol>
+    <symbol id="i-steps" viewBox="0 0 24 24"><path d="M5 19.5v-4M10 19.5v-7.5M15 19.5V9M20 19.5V5"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.5 3.5 6 13.5h6l-1.5 7 7.5-10h-6z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.5h7l4.5 4.5v12.5H7z"/><path d="M14 3.5V8h4.5M10 13h5.5M10 16.5h5.5"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11.5" rx="2.5"/><path d="M3.5 9h17M12 9v11.5M12 9c-1.4-3.4-5.5-4.2-5.5-1.6C6.5 8.6 8.6 9 12 9zm0 0c1.4-3.4 5.5-4.2 5.5-1.6 0 1.2-2.1 1.6-5.5 1.6z"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="4"/><path d="M11 12.5 19.5 4M16 7.5l2.5 2.5M13.5 10l2 2"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4.5 11.5a7.5 7.5 0 0 1 13-4.6L19.5 9M19.5 4.5V9H15M19.5 12.5a7.5 7.5 0 0 1-13 4.6L4.5 15M4.5 19.5V15H9"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M4.5 9.5 6 4.5h12l1.5 5M4.5 9.5h15M4.5 9.5c0 1.6 1.1 2.6 2.5 2.6S9.5 11.1 9.5 9.5c0 1.6 1.1 2.6 2.5 2.6s2.5-1 2.5-2.6c0 1.6 1.1 2.6 2.5 2.6s2.5-1 2.5-2.6M6 12v8h12v-8M10 20v-4.5h4V20"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+    <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.1"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6.5v11M15 6.5v11"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.8v12.4L18 12z"/></symbol>
+    <symbol id="coin" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M0 50a50 50 0 1 0 100 0a50 50 0 1 0-100 0ZM5.18 50a44.82 44.82 0 1 0 89.64 0a44.82 44.82 0 1 0-89.64 0ZM6.51 50a43.49 43.49 0 1 0 86.97 0a43.49 43.49 0 1 0-86.97 0Z"/></symbol>
+  </svg>
+
+  <!-- ===== Header: menu · motto · logo ===== -->
+  <header class="top" id="top">
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg>
+    </button>
+    <p class="motto">Crafting decision makers for the new world</p>
+    <a class="logo" href="index.html" aria-label="Bosco home page"><img src="brand/logo/bosco-logo-white.svg" alt="Bosco" width="130" height="35"></a>
+  </header>
+
+  <!-- ===== Sticky bar: the page switch (this page is filled), the sections with a marker that follows the section on screen ===== -->
+  <nav class="hot" id="hot" aria-label="Sections">
+    <div class="aud" role="group" aria-label="Choose your page">
+      <a class="aud-opt" href="index.html">For Families</a>
+      <a class="aud-opt" href="#top" aria-current="page">For Banks</a>
+    </div>
+    <div class="hot-track" id="hot-track">
+      <span class="hot-ind" aria-hidden="true"></span>
+      <a class="hot-btn" href="#client-for-life">Client for life</a>
+      <a class="hot-btn" href="#model">How it works</a>
+      <a class="hot-btn" href="#benefits">What you get</a>
+      <a class="hot-btn" href="#trust">Data &amp; secrecy</a>
+      <a class="hot-btn" href="#pilot">Offer</a>
+      <a class="hot-btn" href="#team">Team</a>
+    </div>
+    <button class="btn btn-primary btn-sm hot-cta js-open-pilot" type="button">Request a pilot</button>
+  </nav>
+
+  <!-- ===== Slide-in menu ===== -->
+  <dialog class="drawer" id="menu" aria-label="Menu">
+    <div class="drawer-in">
+      <div class="drawer-head">
+        <img class="drawer-logo" src="brand/logo/bosco-logo.svg" alt="Bosco" width="112" height="30">
+        <button class="icon-btn" id="menu-close" type="button" aria-label="Close menu"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <p class="drawer-motto">Bosco for Banks</p>
+      <ol class="drawer-links">
+        <li><a href="#client-for-life">Client for life<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="#model">How it works<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="#benefits">What you get<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="#trust">Data &amp; secrecy<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="#pilot">Our offer<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="#team">The team<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      </ol>
+      <a class="drawer-alt" href="index.html"><span><b>Bosco for Families</b><small>The parents' page</small></span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <button class="btn btn-primary btn-block js-open-pilot" type="button">Request a pilot</button>
+    </div>
+  </dialog>
+
+  <main id="main">
+
+    <!-- ===== Hero ===== -->
+    <section class="block hero flip" id="intro" aria-labelledby="intro-title">
+      <div class="wrap block-in">
+        <div class="copy">
+          <p class="kicker">Bosco for Banks</p>
+          <h1 id="intro-title">Be the bank a family grows up with.</h1>
+          <p class="lead">Bosco teaches children aged 10 to 17 to manage their own money, under your brand. They grow up as your clients.</p>
+          <div class="actions">
+            <button class="btn btn-primary btn-lg js-open-pilot" type="button">Request a pilot<svg class="ic ic-go" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <a class="text-link" href="#model">See how it works<svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></a>
+          </div>
+          <ul class="trust">
+            <li><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>Money, cards and KYC stay with you</li>
+            <li><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>Your brand on it</li>
+            <li><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>No ads, no data sales</li>
+          </ul>
+        </div>
+
+        <!-- Live demo: three generations of one family at one EXAMPLE bank (not a partner; CLAUDE.md rule 9) — mock data -->
+        <div class="stage stage-cloud" role="group" aria-label="Preview: three generations of one family at one bank">
+          <div class="scene gen-scene" id="gen">
+            <span class="deco pebble pebble-e" aria-hidden="true"></span>
+            <svg class="deco coin-deco coin-e" aria-hidden="true"><use href="#coin"/></svg>
+
+            <div class="flow-pick gen-pick" role="group" aria-label="Show it with an example bank">
+              <span class="flow-pick-label">Your brand here</span>
+              <button type="button" data-pick="bancastato" aria-pressed="true"><img src="brand/partners/bancastato/icon.png" alt="" width="20" height="20">BancaStato</button>
+              <button type="button" data-pick="ubs" aria-pressed="false"><img src="brand/partners/ubs/icon.png" alt="" width="20" height="20">UBS</button>
+              <button type="button" data-pick="postfinance" aria-pressed="false"><img src="brand/partners/postfinance/icon.png" alt="" width="20" height="20">PostFinance</button>
+              <button type="button" data-pick="raiffeisen" aria-pressed="false"><img src="brand/partners/raiffeisen/icon.png" alt="" width="20" height="20">Raiffeisen</button>
+            </div>
+            <p class="concept-note gen-note">Example only: we are not partnering with <span class="js-bank-name">BancaStato</span>.</p>
+
+            <div class="gen-card">
+              <div class="gen-head">
+                <span class="bank-logo"><img class="js-bank-logo" src="brand/partners/bancastato/logo.svg" alt="BancaStato"></span>
+                <span class="divider" aria-hidden="true"></span>
+                <img class="gen-logo" src="brand/logo/bosco-logo.svg" alt="Bosco" width="96" height="26">
+                <span class="demo-chip">Example family</span>
+              </div>
+
+              <ol class="tiers">
+                <li class="tier">
+                  <span class="tier-label">Grand&shy;parents</span>
+                  <span class="tier-people">
+                    <span class="avatar elder" data-who="grandma" aria-hidden="true">G</span>
+                    <span class="tier-tx"><b>Grandma</b><small>Sends gifts to a goal</small></span>
+                  </span>
+                </li>
+                <li class="tier">
+                  <span class="tier-label">Parents</span>
+                  <span class="tier-people">
+                    <span class="avatars"><span class="avatar" data-who="mum" aria-hidden="true">M</span><span class="avatar" data-who="dad" aria-hidden="true">D</span></span>
+                    <span class="tier-tx"><b>Mum &amp; Dad</b><small>Round-ups, pocket money, approvals</small></span>
+                  </span>
+                </li>
+                <li class="tier">
+                  <span class="tier-label">Children</span>
+                  <div class="kid-row">
+                    <div class="kid" id="kid-mia">
+                      <div class="kid-top"><span class="avatar kid" aria-hidden="true">M</span><span class="tier-tx"><b>Mia, 11</b><small>Goal: bike</small></span></div>
+                      <b class="kid-amt num">CHF 186.40</b>
+                      <div class="bar"><span></span></div>
+                    </div>
+                    <div class="kid" id="kid-leo">
+                      <div class="kid-top"><span class="avatar kid" aria-hidden="true">L</span><span class="tier-tx"><b>Leo, 15</b><small>Goal: laptop</small></span></div>
+                      <b class="kid-amt num">CHF 742.10</b>
+                      <div class="bar"><span></span></div>
+                    </div>
+                  </div>
+                </li>
+              </ol>
+
+              <div class="gen-feed">
+                <span class="ph-ic up" aria-hidden="true"><svg class="ic"><use href="#i-up"/></svg></span>
+                <span class="gen-feed-tx" id="gen-feed" aria-live="off"><b>Mum → Mia</b><small>Round-up · Coffee, CHF 3.60</small></span>
+                <b class="amt up num" id="gen-feed-amt">+CHF 0.80</b>
+                <button class="gen-pause" id="gen-pause" type="button" aria-pressed="false" aria-label="Pause the animation"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg></button>
+              </div>
+              <div class="gen-total">
+                <span>Children's savings at <span class="js-bank-name">BancaStato</span></span>
+                <b class="num" id="gen-total">CHF 928.50</b>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 1. A client for life (6.3: today's child is tomorrow's client) ===== -->
+    <section class="block band" id="client-for-life" data-nav="client-for-life" aria-labelledby="life-title">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="kicker">A client for life</p>
+          <h2 id="life-title">From first franc to first mortgage, at your bank.</h2>
+          <p class="lead">Every habit a child builds in your app is one more reason to stay with you.</p>
+        </div>
+
+        <!-- Each stage has a free stock photo since 27.11.2026 (sources: assets/photos/README.md) -->
+        <div class="pipe reveal" id="pipe">
+          <div class="pipe-track" role="tablist" aria-label="Life stages">
+            <span class="pipe-fill" aria-hidden="true"></span>
+            <button class="pipe-stop" type="button" role="tab" id="stop-1" aria-controls="pp-1" aria-selected="true"><span class="pipe-coin">10</span><span class="pipe-name">First savings goal</span></button>
+            <button class="pipe-stop" type="button" role="tab" id="stop-2" aria-controls="pp-2" aria-selected="false"><span class="pipe-coin">12</span><span class="pipe-name">First card</span></button>
+            <button class="pipe-stop" type="button" role="tab" id="stop-3" aria-controls="pp-3" aria-selected="false"><span class="pipe-coin">14</span><span class="pipe-name">First budget</span></button>
+            <button class="pipe-stop" type="button" role="tab" id="stop-4" aria-controls="pp-4" aria-selected="false"><span class="pipe-coin">16</span><span class="pipe-name">First payslip</span></button>
+            <button class="pipe-stop" type="button" role="tab" id="stop-5" aria-controls="pp-5" aria-selected="false"><span class="pipe-coin">18</span><span class="pipe-name">First adult account</span></button>
+            <button class="pipe-stop" type="button" role="tab" id="stop-6" aria-controls="pp-6" aria-selected="false"><span class="pipe-coin"><svg class="ic" aria-hidden="true"><use href="#i-repeat"/></svg><span class="sr">Later</span></span><span class="pipe-name">Their own family</span></button>
+          </div>
+
+          <div class="pipe-panel" id="pp-1" role="tabpanel" aria-labelledby="stop-1">
+            <img class="pp-photo" src="assets/photos/life-10-savings.jpg" alt="A child's hands dropping coins into a glass jar" width="1200" height="800" loading="lazy" decoding="async">
+            <div class="pp-title"><span class="pp-age">Age 10–11</span><h3>First savings goal</h3><button class="pp-next" type="button">Next stage<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+            <div class="pp-col"><span class="pp-label">Your client learns</span><p>Coins and change, prices, needs vs. wants.</p></div>
+            <div class="pp-col bank"><span class="pp-label">Your bank gains</span><p>A new savings account, filled by pocket money and gifts.</p></div>
+          </div>
+          <div class="pipe-panel" id="pp-2" role="tabpanel" aria-labelledby="stop-2">
+            <img class="pp-photo" src="assets/photos/life-12-first-card.jpg" alt="A hand paying with a plain card at a shop's card reader" width="1200" height="800" loading="lazy" decoding="async">
+            <div class="pp-title"><span class="pp-age">Age 12–13</span><h3>First card</h3><button class="pp-next" type="button">Next stage<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+            <div class="pp-col"><span class="pp-label">Your client learns</span><p>Paying by card within limits, simple percentages.</p></div>
+            <div class="pp-col bank"><span class="pp-label">Your bank gains</span><p>The child's first debit card is yours.</p>
+              <div class="pp-card">
+                <div class="kcard" role="img" aria-label="Example: BancaStato × Bosco Kids Card. BancaStato is not a Bosco partner.">
+                  <div class="kcard-bank">
+                    <img class="kcard-logo" src="brand/partners/bancastato/logo.svg" alt="">
+                    <img class="kcard-mark" src="brand/partners/bancastato/mark.svg" alt="">
+                    <span class="kcard-chip"></span>
+                    <svg class="kcard-nfc" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8a6 6 0 0 1 0 8"/><path d="M11 5a10 10 0 0 1 0 14"/><path d="M15 2a14 14 0 0 1 0 20"/></svg>
+                    <span class="kcard-debit">Debit</span>
+                  </div>
+                  <div class="kcard-bosco">
+                    <span class="bosco-pattern" aria-hidden="true"></span>
+                    <img class="kcard-bosco-logo" src="brand/logo/bosco-logo-white.svg" alt="">
+                    <span class="kcard-kids">Kids</span>
+                    <span class="kcard-coin"></span><span class="kcard-pebble"></span>
+                    <span class="kcard-num">•••• 7310</span>
+                    <span class="kcard-name">Mia Rossi</span>
+                  </div>
+                  <span class="kcard-x" aria-hidden="true">×</span>
+                </div>
+                <p class="concept-note">Example only: we are not partnering with <span class="js-bank-name">BancaStato</span>.</p>
+              </div>
+            </div>
+          </div>
+          <div class="pipe-panel" id="pp-3" role="tabpanel" aria-labelledby="stop-3">
+            <img class="pp-photo" src="assets/photos/life-14-budget.jpg" alt="An open notebook with a written total, a calculator, a pen and coins" width="1200" height="655" loading="lazy" decoding="async">
+            <div class="pp-title"><span class="pp-age">Age 14–15</span><h3>First budget</h3><button class="pp-next" type="button">Next stage<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+            <div class="pp-col"><span class="pp-label">Your client learns</span><p>A monthly budget, spotting scams.</p></div>
+            <div class="pp-col bank"><span class="pp-label">Your bank gains</span><p>A teen who already banks with you, just when neobanks start to court them.</p></div>
+          </div>
+          <div class="pipe-panel" id="pp-4" role="tabpanel" aria-labelledby="stop-4">
+            <img class="pp-photo" src="assets/photos/life-16-payslip.jpg" alt="Hands tracing a pattern onto leather at a workbench" width="1200" height="800" loading="lazy" decoding="async">
+            <div class="pp-title"><span class="pp-age">Age 16–17</span><h3>First payslip</h3><button class="pp-next" type="button">Next stage<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+            <div class="pp-col"><span class="pp-label">Your client learns</span><p>Payslips, a first tax return, credit with a simulator.</p></div>
+            <div class="pp-col bank"><span class="pp-label">Your bank gains</span><p>Their first wage lands in an account they already know.</p></div>
+          </div>
+          <div class="pipe-panel" id="pp-5" role="tabpanel" aria-labelledby="stop-5">
+            <img class="pp-photo" src="assets/photos/life-18-keys.jpg" alt="A hand holding house keys in a bright hallway" width="1200" height="800" loading="lazy" decoding="async">
+            <div class="pp-title"><span class="pp-age">Age 18</span><h3>First adult account</h3><button class="pp-next" type="button">Next stage<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+            <div class="pp-col"><span class="pp-label">Your client learns</span><p>Nothing new to fear: they have practised for years.</p></div>
+            <div class="pp-col bank"><span class="pp-label">Your bank gains</span><p>The youth account becomes an adult account with you.</p></div>
+          </div>
+          <div class="pipe-panel" id="pp-6" role="tabpanel" aria-labelledby="stop-6">
+            <img class="pp-photo" src="assets/photos/life-later-family.jpg" alt="A parent and a small child walking hand in hand on a park path, seen from behind" width="1200" height="900" loading="lazy" decoding="async">
+            <div class="pp-title"><span class="pp-age">Later</span><h3>Their own family</h3><button class="pp-next" type="button">Back to the start<svg class="ic" aria-hidden="true"><use href="#i-repeat"/></svg></button></div>
+            <div class="pp-col"><span class="pp-label">Your client learns</span><p>Building wealth, and passing the habits on.</p></div>
+            <div class="pp-col bank"><span class="pp-label">Your bank gains</span><p>A lifelong client, whose children start on Bosco with you.</p></div>
+          </div>
+        </div>
+
+        <div class="callout reveal">
+          <span class="callout-ic" aria-hidden="true"><svg class="ic"><use href="#i-info"/></svg></span>
+          <p>Most Swiss banks already offer youth accounts, usually free. Bosco turns them into a relationship with the whole family.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 2. How it works — the TWINT-like model: family ⇄ Bosco ⇄ bank ===== -->
+    <section class="block" id="model" data-nav="model" aria-labelledby="model-title">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="kicker">How it works: like TWINT</p>
+          <h2 id="model-title">Bosco runs inside your bank, under your brand.</h2>
+          <p class="lead">You keep the accounts, the cards and the client. Bosco brings the learning and the family tools.</p>
+        </div>
+
+        <div class="model reveal">
+          <div class="m-node">
+            <div class="m-head"><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-family"/></svg></span><span><span class="node-label">The family</span><b>Parents, children, grandparents</b></span></div>
+            <ul class="m-list">
+              <li>Parent app: round-ups, approvals</li>
+              <li>Child app: lessons, savings goals</li>
+              <li>Grandparents: gifts to a goal</li>
+            </ul>
+          </div>
+          <div class="m-link">
+            <span class="m-line" aria-hidden="true"><i class="m-dot a"></i><i class="m-dot b"></i></span>
+            <span class="m-tag">lessons · goals · requests</span>
+          </div>
+          <div class="m-node m-bosco">
+            <div class="m-head"><img class="m-logo" src="brand/logo/bosco-mark.svg" alt="" width="48" height="48"><span><span class="node-label">The platform</span><b>Bosco</b></span></div>
+            <ul class="m-list">
+              <li>Lessons for four age bands</li>
+              <li>A new Game of the Month</li>
+              <li>Round-ups, pocket money, limits</li>
+            </ul>
+          </div>
+          <div class="m-link">
+            <span class="m-line" aria-hidden="true"><i class="m-dot a"></i><i class="m-dot b"></i></span>
+            <span class="m-tag">secure API · balances · transactions · transfers</span>
+          </div>
+          <div class="m-node m-bank">
+            <div class="m-head"><span class="m-ic bank"><img class="bank-icon js-bank-icon" src="brand/partners/bancastato/icon.png" alt=""></span><span><span class="node-label">Your bank</span><b class="js-bank-name">BancaStato</b></span></div>
+            <ul class="m-list">
+              <li>Accounts and the money</li>
+              <li>Cards, KYC and AML checks</li>
+              <li>Your login, your brand</li>
+            </ul>
+          </div>
+        </div>
+        <p class="model-foot reveal"><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>Bosco never holds money: it moves only between accounts at your bank.</p>
+        <p class="concept-note">Example only: we are not partnering with <span class="js-bank-name">BancaStato</span>.</p>
+
+        <div class="model-notes">
+          <div class="note-card cloud reveal">
+            <h3>Why “like TWINT”?</h3>
+            <p>TWINT is owned by Switzerland's largest banks and has 6 million users. Each bank offers it under its own name. Bosco works the same way.</p>
+          </div>
+          <div class="note-card reveal">
+            <h3>Banks already buy this</h3>
+            <p>Three Swiss cantonal banks already run a white-label kids' app, and a UK bank bought one.</p>
+          </div>
+        </div>
+
+        <!-- How we plug in: options A / B (its own section, "Integration", until 27.11.2026) -->
+        <div class="plug" id="plug">
+          <h3 class="plug-title reveal">Two ways to plug in</h3>
+          <div class="opts">
+            <article class="opt is-rec reveal">
+              <div class="opt-pic" aria-hidden="true">
+                <div class="pic-home">
+                  <span class="app-ic blank"></span>
+                  <span class="app-ic bosco"><img class="app-icon" src="brand/logo/bosco-app-icon.svg" alt="" width="64" height="64"><img class="bank-icon js-bank-icon" src="brand/partners/bancastato/icon.png" alt=""></span>
+                  <span class="app-ic blank"></span>
+                  <span class="app-name"><span class="js-bank-name">BancaStato</span> × Bosco</span>
+                </div>
+              </div>
+              <div class="opt-body">
+                <span class="opt-chip">A · Start here</span>
+                <h3>Your own app: “Bosco × your bank”</h3>
+                <p class="opt-how">Your brand in the app stores; we run the releases.</p>
+              </div>
+            </article>
+            <article class="opt reveal">
+              <div class="opt-pic" aria-hidden="true">
+                <div class="pic-phone">
+                  <span class="pp-bar"><img class="bank-icon js-bank-icon" src="brand/partners/bancastato/icon.png" alt=""><span class="js-bank-name">BancaStato</span></span>
+                  <span class="pp-row"></span>
+                  <span class="pp-row short"></span>
+                  <span class="pp-tile"><img src="brand/logo/bosco-mark.svg" alt="" width="22" height="22">Bosco</span>
+                </div>
+              </div>
+              <div class="opt-body">
+                <span class="opt-chip">B · If you prefer</span>
+                <h3>A section inside your banking app</h3>
+                <p class="opt-how">No extra app; it follows your app team's releases.</p>
+              </div>
+            </article>
+          </div>
+
+          <p class="concept-note">Example only: we are not partnering with <span class="js-bank-name">BancaStato</span>.</p>
+
+          <div class="routes">
+            <div class="route reveal">
+              <span class="f-ic" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span>
+              <div><b>Start small</b><p>The pilot needs only balances, transactions and transfers.</p></div>
+            </div>
+            <div class="route reveal">
+              <span class="f-ic" aria-hidden="true"><svg class="ic"><use href="#i-bank"/></svg></span>
+              <div><b>Through your core banking</b><p>A comparable kids' app already connects to Finnova and Avaloq.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 3. What the bank gets (PROJECT.md §9: 6.1–6.7) and new ideas for the team to review ===== -->
+    <section class="block band" id="benefits" data-nav="benefits" aria-labelledby="benefits-title">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="kicker">What your bank gets</p>
+          <h2 id="benefits-title">Young clients, new deposits and a reason for families to stay.</h2>
+        </div>
+
+        <!-- 6.3 (today's child is tomorrow's client) is the "A client for life" section -->
+        <div class="bens">
+          <!-- 6.1 -->
+          <article class="ben reveal">
+            <span class="ben-ic" aria-hidden="true"><svg class="ic"><use href="#i-family"/></svg></span>
+            <h3>A bank for the whole family</h3>
+            <p>Be the parents' partner in teaching money.</p>
+          </article>
+          <!-- 6.2 -->
+          <article class="ben reveal">
+            <span class="ben-ic" aria-hidden="true"><svg class="ic"><use href="#i-coin"/></svg></span>
+            <h3>New accounts, new deposits</h3>
+            <p>Every child gets a savings account at your bank.</p>
+          </article>
+          <!-- 6.5 -->
+          <article class="ben reveal">
+            <span class="ben-ic" aria-hidden="true"><svg class="ic"><use href="#i-shield"/></svg></span>
+            <h3>A defence against neobanks</h3>
+            <p>Win the family before a neobank wins the teen.</p>
+          </article>
+          <!-- 6.6 -->
+          <article class="ben reveal">
+            <span class="ben-ic" aria-hidden="true"><svg class="ic"><use href="#i-bolt"/></svg></span>
+            <h3>Faster than building it</h3>
+            <p>Content, games and family tools in one codebase, themed in your brand.</p>
+          </article>
+          <!-- 6.4 -->
+          <article class="ben reveal">
+            <span class="ben-ic" aria-hidden="true"><svg class="ic"><use href="#i-eye"/></svg></span>
+            <h3>Insights, never profiles</h3>
+            <p>Anonymous figures on how families learn and save.</p>
+          </article>
+          <!-- 6.7 -->
+          <article class="ben reveal">
+            <span class="ben-ic" aria-hidden="true"><svg class="ic"><use href="#i-doc"/></svg></span>
+            <h3>Impact you can report</h3>
+            <p>Learning progress for your annual or sustainability report.</p>
+          </article>
+        </div>
+
+        <!-- New ideas (24.11.2026), proposals for the team to keep, change or drop; not yet in PROJECT.md. Behind "Learn more" since 27.11.2026 -->
+        <div class="ideas-head reveal">
+          <h3>More we can build together</h3>
+          <span class="idea-chip">Ideas we are exploring</span>
+        </div>
+        <div class="actions ideas-actions">
+          <button class="more" type="button" aria-expanded="false" aria-controls="more-ideas"><span class="more-label">Learn more</span><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button>
+        </div>
+        <div class="more-panel" id="more-ideas">
+          <div class="more-in"><div class="more-box">
+            <div class="features ideas-list">
+              <div class="feat"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-card"/></svg></span><b>The parents' everyday bank</b><span>Round-ups run on the parents' cards at your bank.</span></div>
+              <div class="feat"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg></span><b>Family money stays in the family</b><span>Gifts from grandparents land in a child's goal, at your bank.</span></div>
+              <div class="feat"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg></span><b>A smooth hand-over at 18</b><span>The young adult already knows your app and your advisers.</span></div>
+              <div class="feat"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-repeat"/></svg></span><b>A useful reason to open your app</b><span>Approvals and a two-minute weekly check-in, without ads.</span></div>
+              <div class="feat"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-store"/></svg></span><b>Families in your branches</b><span>Parents' evenings and family money workshops with your advisers.</span></div>
+              <div class="feat"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg></span><b>Meet families who bank elsewhere</b><span>A second parent at another bank can still join the family.</span></div>
+            </div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 4. Data protection and banking secrecy (white since 27.11.2026: with Integration merged into How it works, the bands still alternate) ===== -->
+    <section class="block flip" id="trust" data-nav="trust" aria-labelledby="trust-title">
+      <div class="wrap block-in">
+        <div class="copy reveal">
+          <p class="kicker">Data protection and banking secrecy</p>
+          <h2 id="trust-title">Your clients' data stays yours.</h2>
+          <p class="lead">Built so that your compliance team can say yes.</p>
+          <div class="actions">
+            <button class="more" type="button" aria-expanded="false" aria-controls="more-trust"><span class="more-label">What your compliance team gets</span><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button>
+          </div>
+          <div class="more-panel" id="more-trust">
+            <div class="more-in"><div class="more-box">
+              <h3>Ready for your due diligence</h3>
+              <ul class="promises">
+                <li><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>A contract with audit rights and secrecy duties</li>
+                <li><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>A security concept: penetration tests, access control</li>
+                <li><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>Business continuity and an exit plan</li>
+                <li><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>Where the data is stored, and every subcontractor we use</li>
+                <li><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>A data-protection impact assessment</li>
+              </ul>
+              <p class="fine">What banks typically ask under FINMA's outsourcing rules.</p>
+            </div></div>
+          </div>
+          <p class="fine">Our reading of Swiss law, not legal advice. We confirm it with a lawyer before the pilot.</p>
+        </div>
+
+        <div class="promise-card reveal">
+          <ul class="pr-list">
+            <li>
+              <span class="ben-ic" aria-hidden="true"><svg class="ic"><use href="#i-bank"/></svg></span>
+              <b>We never hold money.</b>
+              <span>Accounts, cards and KYC stay with you.</span>
+            </li>
+            <li>
+              <span class="ben-ic" aria-hidden="true"><svg class="ic"><use href="#i-lock"/></svg></span>
+              <b>We work for you, under your rules.</b>
+              <span>Banking secrecy binds us like your own staff.</span>
+            </li>
+            <li>
+              <span class="ben-ic" aria-hidden="true"><svg class="ic"><use href="#i-ban"/></svg></span>
+              <b>Children are never a target.</b>
+              <span>No ads, no data sales, no profiles of children.</span>
+            </li>
+            <li>
+              <span class="ben-ic" aria-hidden="true"><svg class="ic"><use href="#i-user"/></svg></span>
+              <b>Teens have a say.</b>
+              <span>From 12, a teen sees what each guardian can see.</span>
+            </li>
+            <li>
+              <span class="ben-ic" aria-hidden="true"><svg class="ic"><use href="#i-pin"/></svg></span>
+              <b>Data stays in Switzerland.</b>
+              <span>Swiss hosting, agreed with you.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 5. Our offer (was "The pilot offer" until 27.11.2026; a band since 27.11.2026) ===== -->
+    <section class="block band" id="pilot" data-nav="pilot" aria-labelledby="pilot-title">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="kicker">Our offer</p>
+          <h2 id="pilot-title">A family money app, in your brand, ready to launch.</h2>
+          <p class="lead">Win families early. Keep them for life.</p>
+        </div>
+
+        <ul class="offer-grid reveal">
+          <li class="offer-tile">
+            <div class="offer-vis" aria-hidden="true">
+              <span class="offer-lockup"><span class="bank-logo"><img class="js-bank-logo" src="brand/partners/bancastato/logo.svg" alt=""></span><span class="divider"></span><img src="brand/logo/bosco-logo.svg" alt="" width="84" height="23"></span>
+            </div>
+            <b>Your brand</b><span>Your clients, your accounts.</span>
+          </li>
+          <li class="offer-tile">
+            <div class="offer-vis" aria-hidden="true">
+              <ol class="offer-path"><li><i>10</i></li><li><i>14</i></li><li><i>18</i></li><li class="is-end"><svg class="ic"><use href="#i-user"/></svg></li></ol>
+            </div>
+            <b>Clients from age 10</b><span>And their parents stay too.</span>
+          </li>
+          <li class="offer-tile">
+            <div class="offer-vis" aria-hidden="true">
+              <ul class="offer-chips"><li><svg class="ic"><use href="#i-check"/></svg>App</li><li><svg class="ic"><use href="#i-check"/></svg>Lessons</li><li><svg class="ic"><use href="#i-check"/></svg>Updates</li></ul>
+            </div>
+            <b>Ready-made</b><span>We build it and run it.</span>
+          </li>
+          <li class="offer-tile">
+            <div class="offer-vis" aria-hidden="true">
+              <span class="offer-bars"><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+            <b>Measurable</b><span>Reported against your targets.</span>
+          </li>
+        </ul>
+
+        <h3 class="offer-start reveal">How we start: a pilot</h3>
+        <ol class="pilot-steps reveal">
+          <li><b>Talk</b><span>A first call.</span></li>
+          <li><b>Agree</b><span>Scope, metrics, security.</span></li>
+          <li><b>Launch</b><span>Live for the pilot families.</span></li>
+          <li><b>Review</b><span>Scale or stop.</span></li>
+        </ol>
+
+        <div class="actions bring-actions">
+          <button class="more" type="button" aria-expanded="false" aria-controls="more-bring"><span class="more-label">Learn more</span><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button>
+        </div>
+        <div class="more-panel" id="more-bring">
+          <div class="more-in">
+            <div class="bring">
+              <div class="bring-col you">
+                <h3>You bring</h3>
+                <ul class="promises">
+                  <li><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>A sponsor and a project contact</li>
+                  <li><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>A test environment and access to balances, transactions and transfers</li>
+                  <li><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>The invitations to the pilot families</li>
+                </ul>
+              </div>
+              <div class="bring-col we">
+                <h3>We bring</h3>
+                <ul class="promises">
+                  <li><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>The app in your brand</li>
+                  <li><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>Learning content for four age bands, built on Lehrplan 21</li>
+                  <li><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>A security and data-protection concept and a draft data-processing agreement</li>
+                  <li><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>Pilot reports against the agreed metrics</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout reveal">
+          <span class="callout-ic" aria-hidden="true"><svg class="ic"><use href="#i-info"/></svg></span>
+          <p><b>Pricing:</b> a set-up fee plus a monthly fee per active family. Families never pay Bosco.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 6. The team: who a bank would work with (moved from the families page, 26.11.2026; white since 27.11.2026) ===== -->
+    <section class="block flip" id="team" data-nav="team" aria-labelledby="team-title">
+      <div class="wrap block-in">
+        <div class="copy reveal">
+          <!-- rule-13-exception: team story -->
+          <p class="kicker">The team</p>
+          <h2 id="team-title">Four students. One mission for Switzerland.</h2>
+          <p class="lead">Bosco began as a university project at USI in Lugano. Now we are taking it to the next level: changing how financial literacy works in Switzerland, so that the young adults of tomorrow step into their money lives prepared, confident and curious.</p>
+          <p class="team-text">Samuele and Robert are master students in Fintech; Katya and Luca are master students in Digital Finance. We come from different backgrounds and from different parts of the world, and that is our strength: four ways of looking at money, one shared belief that every child deserves a good start.</p>
+          <!-- /rule-13-exception -->
+          <div class="actions">
+            <button class="btn btn-primary js-open-pilot" type="button">Request a pilot<svg class="ic ic-go" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+
+        <div class="stage stage-cloud team-stage reveal">
+          <span class="deco pebble pebble-d" aria-hidden="true"></span>
+          <!-- rule-13-exception: team story -->
+          <ul class="team">
+            <li class="member"><span class="ring"><img src="assets/team/katya-lerner-teves.jpg" alt="Portrait of Katya Lerner-Teves" width="800" height="800" loading="lazy"></span><b>Katya <span class="nowrap">Lerner-Teves</span></b><span class="role">Master in Digital Finance · USI</span></li>
+            <li class="member"><span class="ring"><img src="assets/team/luca-di-pietro.jpg" alt="Portrait of Luca Di Pietro" width="800" height="800" loading="lazy"></span><b>Luca Di Pietro</b><span class="role">Master in Digital Finance · USI</span></li>
+            <li class="member"><span class="ring"><img src="assets/team/robert-davis.jpg" alt="Portrait of Robert Davis" width="800" height="800" loading="lazy"></span><b>Robert Davis</b><span class="role">Master in Fintech · USI</span></li>
+            <li class="member"><span class="ring"><img src="assets/team/samuele-ruggiero.jpg" alt="Portrait of Samuele Ruggiero" width="800" height="800" loading="lazy"></span><b>Samuele Ruggiero</b><span class="role">Master in Fintech · USI</span></li>
+          </ul>
+          <!-- /rule-13-exception -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section class="cta-sec" id="contact" data-nav="pilot" aria-labelledby="cta-title">
+      <div class="wrap">
+        <div class="cta reveal">
+          <span class="bosco-pattern is-frame" aria-hidden="true"></span>
+          <svg class="deco coin-deco coin-d" aria-hidden="true"><use href="#coin"/></svg>
+          <h2 id="cta-title">Let's build the bank families grow up with.</h2>
+          <p>Tell us about your young clients and we'll come back with a pilot plan.</p>
+          <div class="actions">
+            <button class="btn btn-sprout btn-lg js-open-pilot" type="button">Request a pilot<svg class="ic ic-go" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <a class="btn btn-on-blue btn-lg" href="index.html">Bosco for Families</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span class="bosco-pattern" aria-hidden="true"></span>
+    <div class="wrap foot-in">
+      <div class="foot-brand">
+        <img class="foot-logo" src="brand/logo/bosco-logo-white.svg" alt="Bosco" width="130" height="35">
+        <p>Crafting decision makers for the new world</p>
+      </div>
+      <nav class="foot-nav" aria-label="Pages and sections">
+        <a href="index.html">Bosco for Families</a>
+        <a href="#client-for-life">Client for life</a>
+        <a href="#model">How it works</a>
+        <a href="#pilot">Our offer</a>
+        <a href="#team">The team</a>
+      </nav>
+      <p class="foot-note">© 2026 Bosco<br><span class="foot-address">Contrada Cozóra 30, 6984 Pura<br>Canton Ticino, Switzerland</span></p>
+    </div>
+  </footer>
+
+  <!-- ===== Pilot request dialog (demo — nothing is sent) ===== -->
+  <dialog class="sheet wide" id="pilot-dialog" aria-labelledby="pilot-dlg-title">
+    <form class="sheet-in" id="pilot-form" novalidate>
+      <button class="icon-btn sheet-close" id="pilot-close" type="button" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <p class="kicker">Bosco for Banks</p>
+      <h2 id="pilot-dlg-title">Request a pilot</h2>
+
+      <div class="pilot-pane" data-pane="form">
+        <p class="sheet-sub">Tell us who you are and we'll come back with a pilot plan.</p>
+        <div class="form-grid">
+          <div><label class="field" for="p-name">Your name</label><input class="field-input" id="p-name" name="name" autocomplete="name"></div>
+          <div><label class="field" for="p-bank">Your bank</label><input class="field-input" id="p-bank" name="bank" autocomplete="organization" placeholder="Your bank's name"></div>
+          <div><label class="field" for="p-role">Your role <small>(optional)</small></label><input class="field-input" id="p-role" name="role" autocomplete="organization-title" placeholder="e.g. Head of retail"></div>
+          <div><label class="field" for="p-email">Work e-mail</label><input class="field-input" type="email" id="p-email" name="email" autocomplete="email" placeholder="name@bank.example"></div>
+        </div>
+        <fieldset class="interests">
+          <legend class="field">Interested in</legend>
+          <label class="chip-check"><input type="checkbox" name="topic" value="pilot" checked><span>The pilot</span></label>
+          <label class="chip-check"><input type="checkbox" name="topic" value="integration"><span>Integration</span></label>
+          <label class="chip-check"><input type="checkbox" name="topic" value="data"><span>Data protection</span></label>
+          <label class="chip-check"><input type="checkbox" name="topic" value="pricing"><span>Pricing</span></label>
+        </fieldset>
+      </div>
+
+      <div class="pilot-pane done" data-pane="done" hidden>
+        <span class="done-check" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span>
+        <p class="done-title" id="pilot-thanks" tabindex="-1">Thank you.</p>
+        <p class="done-msg">Pilot requests open soon.</p>
+      </div>
+
+      <p class="acc-error" id="pilot-error" aria-live="polite"></p>
+      <div class="sheet-actions">
+        <button type="submit" class="btn btn-primary" id="pilot-send">Send request</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+  <script src="banks.js"></script>
+</body>
+</html>

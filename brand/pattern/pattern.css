@@ -1,0 +1,40 @@
+/* =====================================================================
+   The Bosco pattern (DESIGN.md §4, 27.11.2026): a soft ogee lattice
+   with a coin where the lines meet and a leaf in each cell.
+   Tonal only: one brand colour, faint, on a field of its own family.
+   The tile (bosco-pattern.svg, built by tools/make_logos.py) has no
+   colour of its own: here it is a mask, so it takes any token.
+
+   Use: <span class="bosco-pattern" aria-hidden="true"></span> as the
+   first child of a box that has a position and isolation: isolate.
+   Then set, on the box or on the span:
+     --pattern-ink       the colour, always a token  (currentColor)
+     --pattern-strength  how faint, 0.08 to 0.16     (.12)
+     --pattern-size      one tile's width            (40px)
+   Add class="bosco-pattern is-frame" for a band along the edges only:
+     --pattern-frame     the band's width            (24px)
+   ===================================================================== */
+.bosco-pattern { display: none; }   /* a browser without masks shows nothing, not a tinted block */
+
+@supports ((mask-image: none) or (-webkit-mask-image: none)) {
+  .bosco-pattern {
+    display: block; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    border-radius: inherit;
+    background: var(--pattern-ink, currentColor);
+    opacity: var(--pattern-strength, .12);
+    -webkit-mask: url("bosco-pattern.svg") 0 0 / var(--pattern-size, 40px) auto repeat;
+            mask: url("bosco-pattern.svg") 0 0 / var(--pattern-size, 40px) auto repeat;
+  }
+
+  /* The frame: the tile minus a solid layer over the inside (the content box, inside the padding).
+     That layer is only a mask shape, never seen; any token works as its colour. */
+  .bosco-pattern.is-frame {
+    padding: var(--pattern-frame, 24px);
+    -webkit-mask: url("bosco-pattern.svg") 0 0 / var(--pattern-size, 40px) auto repeat,
+                  linear-gradient(var(--bosco-text), var(--bosco-text)) content-box;
+    -webkit-mask-composite: source-out;
+            mask: url("bosco-pattern.svg") 0 0 / var(--pattern-size, 40px) auto repeat,
+                  linear-gradient(var(--bosco-text), var(--bosco-text)) content-box;
+            mask-composite: subtract;
+  }
+}

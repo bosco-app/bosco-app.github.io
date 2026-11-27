@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bosco — example “‹Bank› × Bosco Kids Cards”</title>
+  <link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../fonts.css">
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../bank-themes.css">
+  <link rel="stylesheet" href="../pattern/pattern.css">
+  <link rel="stylesheet" href="kids-card.css">
+  <style>
+    body { margin: 0; padding: var(--space-6) var(--space-5); background: var(--bosco-bg); color: var(--bosco-text); font: 400 var(--font-size-body)/var(--line-height) var(--font-body); }
+    h1 { margin: 0 0 var(--space-2); font: 800 var(--font-size-h1)/1.1 var(--font-heading); letter-spacing: -0.02em; }
+    .lead { max-width: 60ch; margin: 0 0 var(--space-3); color: var(--bosco-text-muted); }
+    .concept-note { display: inline-flex; gap: var(--space-2); align-items: center; margin: 0 0 var(--space-6); padding: var(--space-2) var(--space-3); border-radius: var(--radius-pill); font-size: var(--font-size-small); font-weight: 600; background: var(--bosco-surface); box-shadow: var(--shadow-1); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: var(--space-6) var(--space-5); max-width: 1180px; }
+    figure { margin: 0; }
+    figcaption { margin-top: var(--space-3); font-size: var(--font-size-small); color: var(--bosco-text-muted); }
+    figcaption b { display: block; margin-bottom: 2px; font: 700 var(--font-size-h3)/1.2 var(--font-heading); color: var(--bosco-text); }
+    .card-export { container-type: inline-size; display: grid; justify-items: center; gap: 2.4cqw; }
+    .card-note { margin: 0; padding: .5em 1.1em; border-radius: var(--radius-pill); border: 1px solid var(--bosco-border);
+      font: 600 max(12px, 2.5cqw)/1.3 var(--font-body); color: var(--bosco-text); background: var(--bosco-surface); }
+  </style>
+  <meta name="robots" content="noindex">
+</head>
+<body>
+  <h1>Kids’ cards: ‹Bank› × Bosco</h1>
+  <p class="lead">One design for every partner bank. Left: the bank’s own style. Right, as a soft half-moon: the Bosco style that pairs with it. Colours come only from <code>bank-themes.css</code>; the rules are in DESIGN.md §15 and <code>partners/README.md</code>.</p>
+  <p class="concept-note">Examples only: we are not partnering with BancaStato, UBS, PostFinance or Raiffeisen. Their logos belong to them.</p>
+
+  <div class="grid">
+    <figure id="card-bancastato">
+      <div class="card-export">
+        <div class="kcard" data-bank="bancastato" role="img" aria-label="Example: BancaStato × Bosco Kids Card. BancaStato is not a Bosco partner.">
+          <div class="kcard-bank">
+            <img class="kcard-logo" src="bancastato/logo.svg" alt="">
+            <img class="kcard-mark" src="bancastato/mark.svg" alt="">
+            <span class="kcard-chip"></span>
+            <svg class="kcard-nfc" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8a6 6 0 0 1 0 8"/><path d="M11 5a10 10 0 0 1 0 14"/><path d="M15 2a14 14 0 0 1 0 20"/></svg>
+            <span class="kcard-debit">Debit</span>
+          </div>
+          <div class="kcard-bosco">
+            <span class="bosco-pattern" aria-hidden="true"></span>
+            <img class="kcard-bosco-logo" src="../logo/bosco-logo-white.svg" alt="">
+            <span class="kcard-kids">Kids</span>
+            <span class="kcard-coin"></span><span class="kcard-pebble"></span>
+            <span class="kcard-num">•••• 7310</span>
+            <span class="kcard-name">Mia Rossi</span>
+          </div>
+          <span class="kcard-x" aria-hidden="true">×</span>
+        </div>
+        <p class="card-note">Concept only: BancaStato is not a Bosco partner.</p>
+      </div>
+      <figcaption><b>BancaStato × Bosco</b>BancaStato red on white, with Bosco Deep Blue: red and blue, the colours of Ticino.</figcaption>
+    </figure>
+
+    <figure id="card-ubs">
+      <div class="card-export">
+        <div class="kcard" data-bank="ubs" role="img" aria-label="Example: UBS × Bosco Kids Card. UBS is not a Bosco partner.">
+          <div class="kcard-bank">
+            <img class="kcard-logo" src="ubs/logo-dark.svg" alt="">
+            <img class="kcard-mark" src="ubs/mark-dark.svg" alt="">
+            <span class="kcard-chip"></span>
+            <svg class="kcard-nfc" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8a6 6 0 0 1 0 8"/><path d="M11 5a10 10 0 0 1 0 14"/><path d="M15 2a14 14 0 0 1 0 20"/></svg>
+            <span class="kcard-debit">Debit</span>
+          </div>
+          <div class="kcard-bosco">
+            <span class="bosco-pattern" aria-hidden="true"></span>
+            <img class="kcard-bosco-logo" src="../logo/bosco-logo-forest.svg" alt="">
+            <span class="kcard-kids">Kids</span>
+            <span class="kcard-coin"></span><span class="kcard-pebble"></span>
+            <span class="kcard-num">•••• 7310</span>
+            <span class="kcard-name">Mia Rossi</span>
+          </div>
+          <span class="kcard-x" aria-hidden="true">×</span>
+        </div>
+        <p class="card-note">Concept only: UBS is not a Bosco partner.</p>
+      </div>
+      <figcaption><b>UBS × Bosco</b>UBS’s dark look with its own dark-mode logo, with bright Bosco Sprout: grown-up and fresh.</figcaption>
+    </figure>
+
+    <figure id="card-postfinance">
+      <div class="card-export">
+        <div class="kcard" data-bank="postfinance" role="img" aria-label="Example: PostFinance × Bosco Kids Card. PostFinance is not a Bosco partner.">
+          <div class="kcard-bank">
+            <img class="kcard-logo" src="postfinance/logo.svg" alt="">
+            <img class="kcard-mark" src="postfinance/mark.svg" alt="">
+            <span class="kcard-chip"></span>
+            <svg class="kcard-nfc" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8a6 6 0 0 1 0 8"/><path d="M11 5a10 10 0 0 1 0 14"/><path d="M15 2a14 14 0 0 1 0 20"/></svg>
+            <span class="kcard-debit">Debit</span>
+          </div>
+          <div class="kcard-bosco">
+            <span class="bosco-pattern" aria-hidden="true"></span>
+            <img class="kcard-bosco-logo" src="../logo/bosco-logo-white.svg" alt="">
+            <span class="kcard-kids">Kids</span>
+            <span class="kcard-coin"></span><span class="kcard-pebble"></span>
+            <span class="kcard-num">•••• 7310</span>
+            <span class="kcard-name">Mia Rossi</span>
+          </div>
+          <span class="kcard-x" aria-hidden="true">×</span>
+        </div>
+        <p class="card-note">Concept only: PostFinance is not a Bosco partner.</p>
+      </div>
+      <figcaption><b>PostFinance × Bosco</b>PostFinance yellow with Bosco Blue: the two strongest colours side by side, bright and friendly.</figcaption>
+    </figure>
+
+    <figure id="card-raiffeisen">
+      <div class="card-export">
+        <div class="kcard" data-bank="raiffeisen" role="img" aria-label="Example: Raiffeisen × Bosco Kids Card. Raiffeisen is not a Bosco partner.">
+          <div class="kcard-bank">
+            <img class="kcard-logo" src="raiffeisen/logo.svg" alt="">
+            <img class="kcard-mark" src="raiffeisen/mark.svg" alt="">
+            <span class="kcard-chip"></span>
+            <svg class="kcard-nfc" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8a6 6 0 0 1 0 8"/><path d="M11 5a10 10 0 0 1 0 14"/><path d="M15 2a14 14 0 0 1 0 20"/></svg>
+            <span class="kcard-debit">Debit</span>
+          </div>
+          <div class="kcard-bosco">
+            <span class="bosco-pattern" aria-hidden="true"></span>
+            <img class="kcard-bosco-logo" src="../logo/bosco-logo-sprout.svg" alt="">
+            <span class="kcard-kids">Kids</span>
+            <span class="kcard-coin"></span><span class="kcard-pebble"></span>
+            <span class="kcard-num">•••• 7310</span>
+            <span class="kcard-name">Mia Rossi</span>
+          </div>
+          <span class="kcard-x" aria-hidden="true">×</span>
+        </div>
+        <p class="card-note">Concept only: Raiffeisen is not a Bosco partner.</p>
+      </div>
+      <figcaption><b>Raiffeisen × Bosco</b>Raiffeisen red on white, with Bosco Forest and Sprout: rooted and growing, like a cooperative.</figcaption>
+    </figure>
+
+    <figure id="card-default">
+      <div class="card-export">
+        <div class="kcard" role="img" aria-label="The default Bosco Kids Card, for any bank.">
+          <div class="kcard-bank">
+            <span class="kcard-bankname">Your bank</span>
+            <span class="kcard-chip"></span>
+            <svg class="kcard-nfc" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8a6 6 0 0 1 0 8"/><path d="M11 5a10 10 0 0 1 0 14"/><path d="M15 2a14 14 0 0 1 0 20"/></svg>
+            <span class="kcard-debit">Debit</span>
+          </div>
+          <div class="kcard-bosco">
+            <span class="bosco-pattern" aria-hidden="true"></span>
+            <img class="kcard-bosco-logo" src="../logo/bosco-logo-forest.svg" alt="">
+            <span class="kcard-kids">Kids</span>
+            <span class="kcard-coin"></span><span class="kcard-pebble"></span>
+            <span class="kcard-num">•••• 7310</span>
+            <span class="kcard-name">Mia Rossi</span>
+          </div>
+          <span class="kcard-x" aria-hidden="true">×</span>
+        </div>
+      </div>
+      <figcaption><b>Your bank × Bosco (default)</b>Any bank that is not one of the examples: Bosco Deep Blue and Sprout.</figcaption>
+    </figure>
+  </div>
+</body>
+</html>

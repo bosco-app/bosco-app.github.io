@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="128" height="128" role="img" aria-label="Bosco coin buddy">
+  <title>Bosco coin buddy</title>
+  <circle cx="256" cy="256" r="256" fill="#0077FF"/>
+  <path fill="#FFFFFF" fill-rule="evenodd" d="M71.7 256a184.3 184.3 0 1 0 368.6 0a184.3 184.3 0 1 0 -368.6 0ZM90.8 256a165.2 165.2 0 1 0 330.5 0a165.2 165.2 0 1 0 -330.5 0ZM95.7 256a160.3 160.3 0 1 0 320.6 0a160.3 160.3 0 1 0 -320.6 0Z"/>
+  <ellipse cx="212.5" cy="240.6" rx="12.3" ry="18.4" fill="#103A2C"/>
+  <ellipse cx="299.5" cy="240.6" rx="12.3" ry="18.4" fill="#103A2C"/>
+  <ellipse cx="179.2" cy="289.3" rx="20.5" ry="12.3" fill="#A3E46B"/>
+  <ellipse cx="332.8" cy="289.3" rx="20.5" ry="12.3" fill="#A3E46B"/>
+  <path d="M220.2 289.3Q256 325.1 291.8 289.3" fill="none" stroke="#103A2C" stroke-width="11.3" stroke-linecap="round"/>
+</svg>

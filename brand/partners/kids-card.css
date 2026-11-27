@@ -1,0 +1,113 @@
+/* =====================================================================
+   The "‹Bank› × Bosco Kids Card" (DESIGN.md §15).
+   The bank's own style fills the card. On top of it, the Bosco style
+   chosen to pair with that bank, as a soft half-moon (27.11.2026): the
+   left half of an ellipse as tall as the card. Its tip reaches
+   --kc-seam at mid-height and it meets the top and bottom edges at
+   --kc-seam + --kc-depth, smoothly, so the two sides meet without corners.
+   Colours come only from the --bank-* tokens (tokens.css +
+   bank-themes.css), so one component draws all five cards: put
+   data-bank="…" on .kcard or on any parent.
+   Size: give .kcard a width; the height follows the real card ratio
+   (85.60 × 53.98 mm). Everything inside scales with the card (cqw).
+   The iOS app draws the same card (ios-app/src/components/KidsCard.tsx):
+   keep its SEAM and DEPTH equal to --kc-seam and --kc-depth.
+   Example cards only: show a .concept-note next to any real bank.
+   ===================================================================== */
+.kcard {
+  --kc-seam: 44cqw;              /* how far Bosco's half-moon reaches into the bank's side */
+  --kc-depth: 20cqw;             /* how round it is: from its tip to where it meets the top and bottom edges */
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 85.6 / 53.98;
+  border-radius: 4% / 6.35%;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: var(--shadow-1), var(--shadow-2);
+  font-family: var(--font-body);
+  line-height: 1;
+  user-select: none;
+}
+
+/* ---- the bank's side: its field fills the card ---- */
+.kcard-bank { position: absolute; inset: 0; overflow: hidden; background: var(--bank-card-bg); color: var(--bank-card-fg); }
+.kcard-bank::after {             /* the bank's colour as a thin band along the bottom, running under Bosco's curve */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2.6cqw;
+  background: var(--bank-accent);
+}
+.kcard-logo { position: absolute; left: 6cqw; top: 6.5cqw; height: 5.2cqw; width: auto; max-width: 38cqw; }
+.kcard[data-bank="ubs"] .kcard-logo, [data-bank="ubs"] .kcard .kcard-logo { height: 10cqw; top: 5cqw; }
+.kcard-bankname {                /* the default card has no logo: "Your bank" in type */
+  position: absolute; left: 6cqw; top: 6cqw;
+  font: 800 5.4cqw/1 var(--font-heading); letter-spacing: -0.01em;
+}
+.kcard-mark {                    /* the bank's symbol as a large, quiet watermark, partly under Bosco's curve */
+  position: absolute; right: 43cqw; bottom: -9cqw; height: 33cqw; width: auto; opacity: .07;
+}
+[data-bank="ubs"] .kcard-mark { opacity: .1; }
+[data-bank="postfinance"] .kcard-mark { opacity: .12; }
+.kcard-chip {
+  position: absolute; left: 6cqw; top: 22cqw; width: 10.5cqw; height: 8cqw; border-radius: 1.6cqw;
+  background: color-mix(in srgb, var(--bosco-warning) 42%, var(--bosco-surface));
+  box-shadow: inset 0 0 0 .35cqw color-mix(in srgb, var(--bosco-warning) 62%, var(--bosco-surface));
+}
+.kcard-chip::before, .kcard-chip::after {
+  content: ""; position: absolute; background: color-mix(in srgb, var(--bosco-warning) 62%, var(--bosco-surface));
+}
+.kcard-chip::before { left: 0; right: 0; top: calc(50% - .18cqw); height: .36cqw; }
+.kcard-chip::after { top: 1.6cqw; bottom: 1.6cqw; left: calc(50% - 1.8cqw); width: 3.6cqw; border-radius: .9cqw; }
+.kcard-nfc {
+  position: absolute; left: 19cqw; top: 22.6cqw; width: 6.6cqw; height: 6.6cqw;
+  fill: none; stroke: var(--bank-card-fg); stroke-width: 2; stroke-linecap: round; opacity: .8;
+}
+.kcard-debit {
+  position: absolute; left: 6cqw; bottom: 7cqw;
+  font: 700 3.1cqw/1 var(--font-heading); letter-spacing: .12em; text-transform: uppercase; opacity: .85;
+}
+
+/* ---- Bosco's side: a soft half-moon on top of the bank's field ---- */
+.kcard-bosco {
+  position: absolute; inset: 0 0 0 var(--kc-seam); overflow: hidden; isolation: isolate;
+  border-radius: var(--kc-depth) 0 0 var(--kc-depth) / 50% 0 0 50%;
+  background: var(--bank-pair-bg); color: var(--bank-pair-fg);
+  /* the Bosco pattern (DESIGN.md §4; brand/pattern/pattern.css), faint like the shirt that inspired it */
+  --pattern-ink: var(--bank-pair-fg); --pattern-strength: .1; --pattern-size: 8cqw;
+}
+.kcard-bosco-logo { position: absolute; right: 6cqw; top: 6.5cqw; height: 5.4cqw; width: auto; }
+.kcard-kids {
+  position: absolute; right: 6cqw; top: 14.4cqw; padding: .9cqw 2cqw; border-radius: 9cqw;
+  font: 800 2.7cqw/1 var(--font-heading); letter-spacing: .1em; text-transform: uppercase;
+  color: var(--bank-pair-bg); background: var(--bank-pair-fg);
+}
+.kcard-coin {                    /* Bosco's coin: a disc with a thin inner ring, like the logo */
+  position: absolute; right: -9cqw; bottom: -12cqw; width: 30cqw; height: 30cqw; border-radius: 50%;
+  background: var(--bank-pair-accent);
+  box-shadow: inset 0 0 0 2.2cqw var(--bank-pair-accent), inset 0 0 0 2.75cqw var(--bank-pair-bg);
+}
+.kcard-pebble {
+  position: absolute; right: 22cqw; bottom: 17cqw; width: 6cqw; height: 4.6cqw;
+  border-radius: 55% 45% 50% 50% / 60% 55% 45% 40%; background: var(--bank-pair-accent);
+}
+.kcard-num {
+  position: absolute; left: 11cqw; bottom: 13cqw;
+  font: 600 4.1cqw/1 var(--font-heading); letter-spacing: .08em; white-space: nowrap;
+}
+.kcard-name {
+  position: absolute; left: 11cqw; bottom: 6.5cqw;
+  font: 700 3.2cqw/1 var(--font-body); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap;
+}
+
+/* ---- where they meet: one coin with the "×" of the co-brand, on the curve ----
+   --kc-x-y: the coin's height in cqw. Its left edge follows the half-moon at that
+   height (31.53 = half the card's height in cqw), so it stays on the curve when
+   --kc-seam or --kc-depth change. */
+.kcard-x {
+  --kc-x-y: 16;
+  position: absolute; z-index: 2; translate: -50% -50%;
+  top: calc(var(--kc-x-y) * 1cqw);
+  left: calc(var(--kc-seam) + var(--kc-depth) * (1 - sqrt(1 - pow(1 - var(--kc-x-y) / 31.53, 2))));
+  display: grid; place-items: center; width: 8cqw; height: 8cqw; border-radius: 50%;
+  font: 700 5cqw/1 var(--font-heading); color: var(--bosco-text); background: var(--bosco-surface);
+  box-shadow: var(--shadow-1);
+}

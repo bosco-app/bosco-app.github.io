@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en" data-bank="bancastato">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Bosco: money skills for kids, inside your own bank</title>
+  <meta name="description" content="Bosco teaches children aged 10–17 how to handle money with games, quizzes and their own savings, inside the bank your family already uses.">
+  <!-- Every fact on this page and its source: 02-research/website-sources.md (no footnotes on the page, team 26.11.2026) -->
+  <link rel="icon" href="brand/logo/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="brand/logo/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="brand/logo/apple-touch-icon.png">
+  <link rel="stylesheet" href="brand/fonts.css">
+  <link rel="stylesheet" href="brand/tokens.css">
+  <link rel="stylesheet" href="brand/bank-themes.css">
+  <link rel="stylesheet" href="brand/pattern/pattern.css">
+  <link rel="stylesheet" href="brand/partners/kids-card.css">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <meta name="robots" content="noindex">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Icons: round lines, 2px, drawn by us (DESIGN.md §4.8) · the Coin and the Sparkle from the logo -->
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M12.5 6.5 18 12l-5.5 5.5"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6.5 9.5 12 15l5.5-5.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5.5 12.5l4 4 9-9"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 16V8.5M8.8 11.5 12 8.3l3.2 3.2"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 4l2.4 5 5.4.6-4 3.7 1.1 5.3L12 16l-4.9 2.6 1.1-5.3-4-3.7 5.4-.6z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M3.5 6c2.8-1.3 5.8-1.3 8.5.6 2.7-1.9 5.7-1.9 8.5-.6v12c-2.8-1.3-5.8-1.3-8.5.6-2.7-1.9-5.7-1.9-8.5-.6z"/><path d="M12 6.6v12"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M3 10h18M7 14.5h4"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3.5 9.5 12 4.5l8.5 5"/><path d="M5.5 10.5V17M10 10.5V17M14 10.5V17M18.5 10.5V17M3.5 19.5h17"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l7 2.6v5.6c0 4.3-2.9 7.6-7 8.8-4.1-1.2-7-4.5-7-8.8V6.1z"/><path d="M9 12l2.2 2.2 4.3-4.2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5.5 5h13A2.5 2.5 0 0 1 21 7.5v7a2.5 2.5 0 0 1-2.5 2.5H12l-4.5 3.5V17h-2A2.5 2.5 0 0 1 3 14.5v-7A2.5 2.5 0 0 1 5.5 5z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5.5 12h13"/></symbol>
+    <symbol id="coin" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M0 50a50 50 0 1 0 100 0a50 50 0 1 0-100 0ZM5.18 50a44.82 44.82 0 1 0 89.64 0a44.82 44.82 0 1 0-89.64 0ZM6.51 50a43.49 43.49 0 1 0 86.97 0a43.49 43.49 0 1 0-86.97 0Z"/></symbol>
+    <symbol id="sparkle" viewBox="0 0 100 100"><path d="M50 0C59 41 59 41 100 50C59 59 59 59 50 100C41 59 41 59 0 50C41 41 41 41 50 0Z"/></symbol>
+  </svg>
+
+  <!-- ===== Header: menu · motto · logo (Robert's sketch, 24.11.2026) ===== -->
+  <header class="top" id="top">
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg>
+    </button>
+    <p class="motto">Crafting decision makers for the new world</p>
+    <a class="logo" href="#top" aria-label="Bosco, back to top"><img src="brand/logo/bosco-logo.svg" alt="Bosco" width="130" height="35"></a>
+  </header>
+
+  <!-- ===== Sticky bar: the page switch (this page is filled), the hot buttons with a marker that follows the section on screen ===== -->
+  <nav class="hot" id="hot" aria-label="Main">
+    <div class="aud" role="group" aria-label="Choose your page">
+      <a class="aud-opt" href="#top" aria-current="page">For Families</a>
+      <a class="aud-opt" href="banks.html">For Banks</a>
+    </div>
+    <div class="hot-track" id="hot-track">
+      <span class="hot-ind" aria-hidden="true"></span>
+      <a class="hot-btn" href="#open">Open an Account</a>
+      <a class="hot-btn" href="#teach">Teach your Child</a>
+      <a class="hot-btn" href="#what">What we do</a>
+      <a class="hot-btn" href="#why">Why Bosco</a>
+      <a class="hot-btn" href="#faq">FAQ</a>
+    </div>
+    <button class="btn btn-primary btn-sm hot-cta js-open-account" type="button">Get started</button>
+  </nav>
+
+  <!-- ===== Slide-in menu ===== -->
+  <dialog class="drawer" id="menu" aria-label="Menu">
+    <div class="drawer-in">
+      <div class="drawer-head">
+        <img class="drawer-logo" src="brand/logo/bosco-logo.svg" alt="Bosco" width="112" height="30">
+        <button class="icon-btn" id="menu-close" type="button" aria-label="Close menu"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <p class="drawer-motto">Crafting decision makers for the new world</p>
+      <ol class="drawer-links">
+        <li><a href="#open">Open an Account<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="#teach">Teach your Child<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="#what">What we do<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="#why">Why Bosco<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="#faq">FAQ<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      </ol>
+      <a class="drawer-alt" href="banks.html"><span><b>Bosco for Banks</b><small>Become a partner bank</small></span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <button class="btn btn-primary btn-block js-open-account" type="button">Open an account</button>
+    </div>
+  </dialog>
+
+  <main id="main">
+
+    <!-- ===== 1. Open an Account ===== -->
+    <section class="block hero" id="open" data-nav="open" aria-labelledby="open-title">
+      <div class="wrap block-in">
+        <div class="copy">
+          <p class="kicker">For Families · children ages 10–17</p>
+          <h1 id="open-title">Your child can get a bank card at 12. Who teaches them to use it?</h1>
+          <p class="lead">Bosco does, inside the bank you already use. Your child learns with their own card, and you set the limits.</p>
+          <div class="actions">
+            <button class="btn btn-primary btn-lg js-open-account" type="button">Open an Account Today<svg class="ic ic-go" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <button class="more" type="button" aria-expanded="false" aria-controls="more-open"><span class="more-label">Learn more</span><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button>
+          </div>
+          <ul class="trust">
+            <li><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>You never pay Bosco</li>
+            <li><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>Your money stays at your bank</li>
+            <li><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>No ads, no data sales</li>
+          </ul>
+          <p class="concept-note">The bank in the picture is only an example: we are not partnering with <span class="js-bank-name">BancaStato</span>.</p>
+          <div class="more-panel" id="more-open">
+            <div class="more-in"><div class="more-box">
+              <h3>Three simple steps</h3>
+              <ol class="steps">
+                <li><b>Choose your bank.</b> Bosco comes with it.</li>
+                <li><b>Add your child.</b> Pick their age, from 10 to 17.</li>
+                <li><b>Confirm in your bank's app.</b> The money stays there.</li>
+              </ol>
+            </div></div>
+          </div>
+        </div>
+
+        <!-- Live demo: the parent screen (an EXAMPLE bank, not a partner; fictional family, mock data) -->
+        <div class="stage stage-blue" role="group" aria-label="Preview of the parent screen">
+          <div class="scene hero-scene">
+            <span class="deco ring-deco" aria-hidden="true"></span>
+            <span class="deco pebble pebble-a" aria-hidden="true"></span>
+            <svg class="deco coin-deco coin-a" aria-hidden="true"><use href="#coin"/></svg>
+            <svg class="deco coin-deco coin-b" aria-hidden="true"><use href="#coin"/></svg>
+
+            <div class="phone">
+              <div class="ph-screen">
+                <div class="ph-status" aria-hidden="true"><span>9:41</span><i class="ph-notch"></i><span class="ph-sig"><i></i><i></i><i></i></span></div>
+                <div class="ph-top">
+                  <span class="bank-logo"><img class="js-bank-logo" src="brand/partners/bancastato/logo.svg" alt="BancaStato"></span>
+                  <span class="divider" aria-hidden="true"></span>
+                  <img class="ph-logo" src="brand/logo/bosco-logo.svg" alt="Bosco" width="96" height="26">
+                </div>
+                <div class="ph-kid">
+                  <span class="avatar kid" aria-hidden="true">M</span>
+                  <span><b>Mia, 11</b><small>Savings account</small></span>
+                </div>
+                <div class="ph-card ph-balance">
+                  <small>Savings</small>
+                  <b class="num" id="ph-amount">CHF 186.40</b>
+                  <span class="ph-today" id="ph-today">+CHF 0.80 today</span>
+                </div>
+                <div class="ph-card ph-goal">
+                  <div class="ph-row"><span>Goal: bike</span><span class="num" id="ph-goal-text">CHF 186 of CHF 450</span></div>
+                  <div class="bar parent"><span id="ph-goal-bar"></span></div>
+                </div>
+                <div class="ph-card ph-switch">
+                  <span class="ph-ic up"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg></span>
+                  <span class="ph-sw-tx"><b>Round-ups ×2</b><small>On Mum's card</small></span>
+                  <button class="switch" id="ph-switch" type="button" role="switch" aria-checked="true" aria-label="Round-ups ×2 on Mum's card"></button>
+                </div>
+                <p class="ph-h">Activity</p>
+                <ul class="ph-card ph-list" id="ph-list">
+                  <li><span class="ph-ic up"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg></span><span class="ph-li-tx"><b>Coffee</b><small>Round-up · Today</small></span><b class="amt up">+CHF 0.80</b></li>
+                  <li><span class="ph-ic"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><span class="ph-li-tx"><b>Needs vs. wants</b><small>Lesson · +10 XP</small></span><b class="amt">+5 points</b></li>
+                  <li><span class="ph-ic"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg></span><span class="ph-li-tx"><b>Pocket money</b><small>Monday</small></span><b class="amt up">+CHF 10.00</b></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="float-card fc-note" id="fc-note" aria-hidden="true">
+              <span class="fc-ic up"><svg class="ic"><use href="#i-up"/></svg></span>
+              <span class="fc-tx"><small>Round-up · just now</small><b id="fc-note-text">+CHF 0.80 to Mia's savings</b><small id="fc-note-sub">Coffee, CHF 3.60 on Mum's card</small></span>
+            </div>
+
+            <div class="float-card fc-ask bob" id="fc-ask">
+              <div class="fc-ask-q" id="fc-ask-q">
+                <span class="fc-label">Request from Mia</span>
+                <b class="fc-ask-text"><span id="ask-text">Can I buy a football?</span> <span class="num" id="ask-amt">CHF 24.90</span></b>
+                <div class="fc-actions">
+                  <button class="btn btn-primary btn-xs" id="ask-yes" type="button">Approve</button>
+                  <button class="btn btn-ghost btn-xs" id="ask-no" type="button">Not now</button>
+                </div>
+              </div>
+              <p class="fc-ask-done" id="ask-done" tabindex="-1" hidden></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 2. Teach your Child ===== -->
+    <section class="block flip band" id="teach" data-nav="teach" aria-labelledby="teach-title">
+      <div class="wrap block-in">
+        <div class="copy reveal">
+          <p class="kicker mint">Learning by playing</p>
+          <h2 id="teach-title">Teach your child one small question at a time.</h2>
+          <p class="lead">Real money questions, matched to their age. A wrong answer gets a kind explanation.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#quiz">Try a question<svg class="ic ic-go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <button class="more" type="button" aria-expanded="false" aria-controls="more-teach"><span class="more-label">Learn more</span><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button>
+          </div>
+          <div class="more-panel" id="more-teach">
+            <div class="more-in"><div class="more-box">
+              <h3>What children learn, by age</h3>
+              <ul class="bands">
+                <li><b>10–11</b><span>coins and change, prices, saving week by week, needs vs. wants</span></li>
+                <li><b>12–13</b><span>simple percentages, price per unit, phone plans, safe online shopping</span></li>
+                <li><b>14–15</b><span>a monthly budget, card and “buy now, pay later”, spotting scams</span></li>
+                <li><b>16–17</b><span>payslips, credit and interest, saving and investing basics</span></li>
+              </ul>
+              <h3>XP and points</h3>
+              <ul class="bands">
+                <li><b>XP</b><span>shows how far your child has come. Each new level brings a small perk.</span></li>
+                <li><b>Points</b><span>become savings, a donation, a family treat or a ticket, always with your OK.</span></li>
+              </ul>
+              <p class="fine">Topics follow the Swiss curriculum, Lehrplan 21. No points to buy, no random prizes, and a daily time limit.</p>
+            </div></div>
+          </div>
+        </div>
+
+        <!-- What a parent sees: the weekly learning report (mock data) -->
+        <div class="stage stage-mint reveal" role="img" aria-label="Example of a parent's weekly learning report: Mia, 11, finished 4 of 5 lessons and stayed under the 15-minute daily limit every day. This week's money talk: football boots that no longer fit, a need or a want?">
+          <div class="scene teach-scene">
+            <span class="deco pebble pebble-b" aria-hidden="true"></span>
+
+            <div class="report">
+              <div class="rp-head">
+                <span class="avatar kid" aria-hidden="true">M</span>
+                <span class="rp-who"><b>Mia's week</b><small>Learning report · age 10–11</small></span>
+                <span class="rp-chip">4 of 5 lessons</span>
+              </div>
+              <div class="rp-chart">
+                <span class="rp-limit"><em>Daily limit · 15 min</em></span>
+                <div class="rp-bars">
+                  <span class="rp-bar" style="--v: 8; --i: 0" data-tip="Mon · 8 min"><i></i><small>Mon</small></span>
+                  <span class="rp-bar" style="--v: 12; --i: 1" data-tip="Tue · 12 min"><i></i><small>Tue</small></span>
+                  <span class="rp-bar" style="--v: 6; --i: 2" data-tip="Wed · 6 min"><i></i><small>Wed</small></span>
+                  <span class="rp-bar" style="--v: 14; --i: 3" data-tip="Thu · 14 min"><i></i><small>Thu</small></span>
+                  <span class="rp-bar" style="--v: 10; --i: 4" data-tip="Fri · 10 min"><i></i><small>Fri</small></span>
+                  <span class="rp-bar zero" style="--v: 0; --i: 5" data-tip="Sat · a day off"><i></i><small>Sat</small></span>
+                  <span class="rp-bar today" style="--v: 9; --i: 6" data-tip="Sun · 9 min"><i></i><small>Sun</small></span>
+                </div>
+              </div>
+              <ul class="rp-skills">
+                <li><span class="tick"><svg class="ic"><use href="#i-check"/></svg></span>Strong: <b>saving week by week</b></li>
+                <li><span class="tick next"><svg class="ic"><use href="#i-arrow"/></svg></span>Next: <b>prices and value</b></li>
+              </ul>
+            </div>
+
+            <div class="float-card fc-talk bob">
+              <span class="fc-ic talk"><svg class="ic"><use href="#i-chat"/></svg></span>
+              <span class="fc-tx"><small>Money talk · this week</small><b>Football boots that no longer fit: need or want?</b><small>Two minutes at dinner.</small></span>
+            </div>
+            <span class="float-chip fc-points bob-2"><svg class="ic"><use href="#i-check"/></svg>Lesson complete · +10 XP · +5 points</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiz: functional sample questions (data/questions.js) -->
+    <section class="quiz-sec band" id="quiz" data-nav="teach" aria-labelledby="quiz-title">
+      <div class="wrap">
+        <div class="quiz reveal">
+          <div class="quiz-side">
+            <p class="kicker mint">Sample quiz</p>
+            <h3 id="quiz-title">Try it with your child</h3>
+            <p class="quiz-intro">Pick an age and answer together.</p>
+            <div class="band-pick" role="group" aria-label="Age band">
+              <button type="button" data-band="10-11" aria-pressed="true">Age 10–11</button>
+              <button type="button" data-band="12-13" aria-pressed="false">Age 12–13</button>
+              <button type="button" data-band="14-15" aria-pressed="false">Age 14–15</button>
+              <button type="button" data-band="16-17" aria-pressed="false">Age 16–17</button>
+            </div>
+            <div class="points" id="points-box" aria-live="polite"><span class="pt"><span class="xp-star" aria-hidden="true"><svg class="ic"><use href="#i-star"/></svg></span><span><b id="xp">0</b> XP</span></span><span class="pt"><span class="coin-dot" aria-hidden="true"></span><span><b id="points">0</b> points</span></span></div>
+          </div>
+          <div class="quiz-main">
+            <div class="q-top">
+              <p class="q-count" id="q-count"></p>
+              <div class="q-progress" aria-hidden="true"><span id="q-bar"></span></div>
+            </div>
+            <div class="q-body" id="q-body">
+              <p class="q-text" id="q-text"></p>
+              <div class="answers" id="answers"></div>
+              <div class="feedback" id="feedback" aria-live="polite"></div>
+              <button class="btn btn-primary next" id="next" type="button" hidden><span class="next-label">Next question</span><svg class="ic ic-go" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
+          </div>
+          <p class="fine quiz-fine">Sample questions. The amounts are examples.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 3. What we do ===== -->
+    <section class="block" id="what" data-nav="what" aria-labelledby="what-title">
+      <div class="wrap block-in">
+        <div class="copy reveal">
+          <p class="kicker">No new bank, no new routine</p>
+          <h2 id="what-title">It works with the bank, card and routine you already have.</h2>
+          <p class="lead">Money lessons fit into what you do anyway: shopping, pocket money, a chat at dinner.</p>
+          <div class="actions">
+            <button class="btn btn-primary js-open-account" type="button">Start with your bank<svg class="ic ic-go" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <button class="more" type="button" aria-expanded="false" aria-controls="more-what"><span class="more-label">Learn more</span><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button>
+          </div>
+          <div class="more-panel" id="more-what">
+            <div class="more-in"><div class="more-box">
+              <div class="roundup">
+                <div class="ru-head">
+                  <p class="ru-title"><b>See a round-up:</b> move the slider to “buy” something.</p>
+                  <div class="mult" role="group" aria-label="Round-up multiplier">
+                    <button type="button" data-mult="1" aria-pressed="false">×1</button>
+                    <button type="button" data-mult="2" aria-pressed="true">×2</button>
+                    <button type="button" data-mult="3" aria-pressed="false">×3</button>
+                  </div>
+                </div>
+                <label class="sr" for="price">Purchase price</label>
+                <input type="range" id="price" min="0.10" max="20" step="0.10" value="3.60">
+                <div class="ru-flow">
+                  <div class="ru-tile"><small>You pay</small><b id="ru-pay">CHF 3.60</b></div>
+                  <div class="ru-tile"><span class="ru-arrow" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></span><small>Rounded up to</small><b id="ru-up">CHF 4.00</b></div>
+                  <div class="ru-tile save"><span class="ru-arrow" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></span><small>To your child</small><b id="ru-save">+CHF 0.80</b></div>
+                </div>
+                <p class="ru-note" id="ru-note" hidden>A round franc: nothing to round up this time.</p>
+                <div class="ru-year">
+                  <span>Like this</span>
+                  <span class="stepper">
+                    <button type="button" id="ru-less" aria-label="Fewer purchases a week"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                    <output id="ru-week" aria-live="polite">5</output>
+                    <button type="button" id="ru-more" aria-label="More purchases a week"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                  </span>
+                  <span>times a week ≈ <b id="ru-year">CHF 208.00</b> a year</span>
+                </div>
+                <p class="sr" id="ru-sr" aria-live="polite"></p>
+                <p class="fine">Example only. How round-ups work is agreed with each partner bank.</p>
+              </div>
+            </div></div>
+          </div>
+        </div>
+
+        <!-- How it fits together — the same Bosco with each of the four EXAMPLE banks (not partners; CLAUDE.md rule 9) -->
+        <div class="stage stage-cloud bank-stage reveal" role="group" aria-label="How Bosco fits between your bank and your family">
+          <div class="scene flow-scene" id="flow">
+            <span class="deco pebble pebble-c" aria-hidden="true"></span>
+            <div class="flow-pick" role="group" aria-label="Show it with an example bank">
+              <span class="flow-pick-label">See it with</span>
+              <button type="button" data-pick="bancastato" aria-pressed="true"><img src="brand/partners/bancastato/icon.png" alt="" width="20" height="20">BancaStato</button>
+              <button type="button" data-pick="ubs" aria-pressed="false"><img src="brand/partners/ubs/icon.png" alt="" width="20" height="20">UBS</button>
+              <button type="button" data-pick="postfinance" aria-pressed="false"><img src="brand/partners/postfinance/icon.png" alt="" width="20" height="20">PostFinance</button>
+              <button type="button" data-pick="raiffeisen" aria-pressed="false"><img src="brand/partners/raiffeisen/icon.png" alt="" width="20" height="20">Raiffeisen</button>
+            </div>
+            <ol class="flow-nodes">
+              <li class="node node-bank">
+                <span class="node-ic"><img class="bank-icon js-bank-icon" src="brand/partners/bancastato/icon.png" alt=""></span>
+                <span class="node-tx"><span class="node-label">Your bank</span><b class="js-bank-name">BancaStato</b><span>Keeps the money, the card and the identity check.</span></span>
+              </li>
+              <li class="node node-bosco">
+                <span class="node-ic"><img src="brand/logo/bosco-mark.svg" alt="" width="44" height="44"></span>
+                <span class="node-tx"><span class="node-label">Inside your bank's app</span><b><span class="js-bank-name">BancaStato</span> × Bosco</b><span>Adds the lessons, the games and the family tools.</span></span>
+              </li>
+              <li class="node">
+                <span class="node-ic fam" aria-hidden="true"><span class="avatar">P</span><span class="avatar kid">M</span></span>
+                <span class="node-tx"><span class="node-label">Your family</span><b>You and your child</b><span>You guide. Your child learns with real money.</span></span>
+              </li>
+            </ol>
+            <div class="flow-card">
+              <span class="flow-card-label">Your child's own card</span>
+              <div class="kcard" role="img" aria-label="Example: BancaStato × Bosco Kids Card. BancaStato is not a Bosco partner.">
+                <div class="kcard-bank">
+                  <img class="kcard-logo" src="brand/partners/bancastato/logo.svg" alt="">
+                  <img class="kcard-mark" src="brand/partners/bancastato/mark.svg" alt="">
+                  <span class="kcard-chip"></span>
+                  <svg class="kcard-nfc" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8a6 6 0 0 1 0 8"/><path d="M11 5a10 10 0 0 1 0 14"/><path d="M15 2a14 14 0 0 1 0 20"/></svg>
+                  <span class="kcard-debit">Debit</span>
+                </div>
+                <div class="kcard-bosco">
+                  <span class="bosco-pattern" aria-hidden="true"></span>
+                  <img class="kcard-bosco-logo" src="brand/logo/bosco-logo-white.svg" alt="">
+                  <span class="kcard-kids">Kids</span>
+                  <span class="kcard-coin"></span><span class="kcard-pebble"></span>
+                  <span class="kcard-num">•••• 7310</span>
+                  <span class="kcard-name">Mia Rossi</span>
+                </div>
+                <span class="kcard-x" aria-hidden="true">×</span>
+              </div>
+              <p class="concept-note">Example only: we are not partnering with <span class="js-bank-name">BancaStato</span>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- What Bosco does, in four photos (27.11.2026, staggered like TWINT's "in your daily life"); free stock photos, sources in assets/photos/README.md -->
+      <div class="wrap">
+        <ul class="photo-cards">
+          <li class="photo-card reveal">
+            <img src="assets/photos/families-round-ups.jpg" alt="A phone paying at a card reader next to a cup of coffee" width="1200" height="800" loading="lazy" decoding="async">
+            <h3>Round-ups</h3>
+            <p>Card purchases round up. The change goes to your child's savings.</p>
+          </li>
+          <li class="photo-card reveal">
+            <img src="assets/photos/families-chores.jpg" alt="A child's and a parent's hands washing a cup at the kitchen tap" width="1200" height="800" loading="lazy" decoding="async">
+            <h3>Pocket money &amp; chores</h3>
+            <p>Paid automatically, or earned with chores.</p>
+          </li>
+          <li class="photo-card reveal">
+            <img src="assets/photos/families-debit-card.jpg" alt="Hands holding a plain card over a card reader, seen from above" width="1200" height="800" loading="lazy" decoding="async">
+            <h3>Their own debit card</h3>
+            <p>From your bank, with limits you set.</p>
+          </li>
+          <li class="photo-card reveal">
+            <img src="assets/photos/families-in-charge.jpg" alt="Hands holding a phone on a sofa" width="1200" height="800" loading="lazy" decoding="async">
+            <h3>You stay in charge</h3>
+            <p>Every reward needs your OK.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== 4. Why Bosco: four things families use today, and what Bosco adds (types of solution, no company names: competitors.md §9) ===== -->
+    <section class="block band" id="why" data-nav="why" aria-labelledby="why-title">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="kicker">Why Bosco</p>
+          <h2 id="why-title">What makes Bosco different</h2>
+          <p class="lead">Other options each cover one part. Bosco puts them together, inside your bank.</p>
+        </div>
+
+        <div class="bens four">
+          <article class="ben why reveal">
+            <span class="ben-ic" aria-hidden="true"><svg class="ic"><use href="#i-bank"/></svg></span>
+            <h3>A youth account on its own</h3>
+            <p>Most Swiss banks offer one from 10 or 12, usually free.</p>
+            <p class="why-plus"><b>Bosco adds</b>Lessons for their age, and tools for you.</p>
+          </article>
+          <article class="ben why reveal">
+            <span class="ben-ic" aria-hidden="true"><svg class="ic"><use href="#i-coin"/></svg></span>
+            <h3>A pocket-money app</h3>
+            <p>Pays pocket money, with parental controls.</p>
+            <p class="why-plus"><b>Bosco adds</b>A learning path from 10 to 17, and you never pay.</p>
+          </article>
+          <article class="ben why reveal">
+            <span class="ben-ic" aria-hidden="true"><svg class="ic"><use href="#i-card"/></svg></span>
+            <h3>A teen banking app</h3>
+            <p>Some open an account at 14 with no parental consent required.</p>
+            <p class="why-plus"><b>Bosco adds</b>You stay involved, and your teen gets more privacy as they grow.</p>
+          </article>
+          <article class="ben why reveal">
+            <span class="ben-ic" aria-hidden="true"><svg class="ic"><use href="#i-book"/></svg></span>
+            <h3>Money lessons at school</h3>
+            <p>Free school games, played without real money.</p>
+            <p class="why-plus"><b>Bosco adds</b>Practice at home, with real money and with you.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 5. FAQ: native <details>, answers only from PROJECT.md (white band: closed questions are Dew, an open one lifts) ===== -->
+    <section class="block faq-sec" id="faq" data-nav="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-wrap">
+        <div class="sec-head reveal">
+          <p class="kicker">FAQ</p>
+          <h2 id="faq-title">Questions parents ask</h2>
+          <p class="lead">Short answers about money, cards, time and data.</p>
+        </div>
+
+        <div class="faq-list reveal">
+          <details class="faq">
+            <summary>What does Bosco cost?<svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+            <div class="faq-a"><p>Nothing: your bank offers Bosco to you. If your bank puts it in a paid family package, its price list shows the price.</p></div>
+          </details>
+          <details class="faq">
+            <summary>Do we need to change bank?<svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+            <div class="faq-a"><p>No. Bosco works inside your bank, like TWINT, once your bank is a partner. If it isn't yet, tell your bank you'd like Bosco.</p></div>
+          </details>
+          <details class="faq">
+            <summary>Does my child get a card?<svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+            <div class="faq-a"><p>Yes: a debit card from your bank, with limits you set. You can freeze it at any time, and your bank decides from what age.</p></div>
+          </details>
+          <details class="faq">
+            <summary>How much time will my child spend on it?<svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+            <div class="faq-a"><p>Short sessions, within a daily limit you set. No countdowns, no random prizes, nothing to buy.</p></div>
+          </details>
+          <details class="faq">
+            <summary>What happens to our data?<svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+            <div class="faq-a"><p>No ads, no data sales and no marketing profiles of children. Your bank only sees anonymous figures about many families.</p></div>
+          </details>
+          <details class="faq">
+            <summary>Can we sign up today?<svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+            <div class="faq-a"><p>Not yet: Bosco starts with a pilot at one partner bank in Ticino. Leave your e-mail under “Open an Account” to hear when it reaches your bank.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Closing call to action ===== -->
+    <section class="cta-sec" aria-labelledby="cta-title">
+      <div class="wrap">
+        <div class="cta reveal">
+          <span class="bosco-pattern is-frame" aria-hidden="true"></span>
+          <svg class="deco coin-deco coin-d" aria-hidden="true"><use href="#coin"/></svg>
+          <h2 id="cta-title">Ready to give your child a head start?</h2>
+          <p>Start with the bank you already trust.</p>
+          <div class="actions">
+            <button class="btn btn-sprout btn-lg js-open-account" type="button">Open an Account<svg class="ic ic-go" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span class="bosco-pattern" aria-hidden="true"></span>
+    <div class="wrap foot-in">
+      <div class="foot-brand">
+        <img class="foot-logo" src="brand/logo/bosco-logo-white.svg" alt="Bosco" width="130" height="35">
+        <p>Crafting decision makers for the new world</p>
+      </div>
+      <nav class="foot-nav" aria-label="Sections">
+        <a href="#open">Open an Account</a>
+        <a href="#teach">Teach your Child</a>
+        <a href="#what">What we do</a>
+        <a href="#why">Why Bosco</a>
+        <a href="#faq">FAQ</a>
+        <a href="banks.html#team">The team</a>
+        <a href="banks.html">For Banks</a>
+      </nav>
+      <p class="foot-note">© 2026 Bosco<br><span class="foot-address">Contrada Cozóra 30, 6984 Pura<br>Canton Ticino, Switzerland</span></p>
+    </div>
+  </footer>
+
+  <!-- ===== Open-account dialog (demo — nothing is sent) ===== -->
+  <dialog class="sheet" id="account-dialog" aria-labelledby="acc-title">
+    <form class="sheet-in" id="account-form" novalidate>
+      <button class="icon-btn sheet-close" id="acc-close" type="button" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <p class="kicker" id="acc-step">Step 1 of 3</p>
+      <div class="sheet-progress" aria-hidden="true"><span id="acc-bar"></span></div>
+      <h2 id="acc-title">Open a Bosco account</h2>
+
+      <div class="acc-pane" data-step="1">
+        <p class="acc-q" id="q-bank">Which bank does your family use?</p>
+        <div class="choices" role="radiogroup" aria-labelledby="q-bank">
+          <label class="choice" data-bank="bancastato"><input type="radio" name="bank" value="bancastato"><img class="bank-icon" src="brand/partners/bancastato/icon.png" alt=""><span class="choice-tx">BancaStato</span><span class="check" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span></label>
+          <label class="choice" data-bank="ubs"><input type="radio" name="bank" value="ubs"><img class="bank-icon" src="brand/partners/ubs/icon.png" alt=""><span class="choice-tx">UBS</span><span class="check" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span></label>
+          <label class="choice" data-bank="postfinance"><input type="radio" name="bank" value="postfinance"><img class="bank-icon" src="brand/partners/postfinance/icon.png" alt=""><span class="choice-tx">PostFinance</span><span class="check" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span></label>
+          <label class="choice" data-bank="raiffeisen"><input type="radio" name="bank" value="raiffeisen"><img class="bank-icon" src="brand/partners/raiffeisen/icon.png" alt=""><span class="choice-tx">Raiffeisen</span><span class="check" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span></label>
+          <label class="choice"><input type="radio" name="bank" value="other"><span class="bank-mark other" aria-hidden="true">?</span><span class="choice-tx">My bank isn't listed yet</span><span class="check" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span></label>
+        </div>
+        <p class="concept-note">These banks are only examples: none of them offers Bosco, and we are not partnering with them.</p>
+      </div>
+
+      <div class="acc-pane" data-step="2" hidden>
+        <p class="acc-q" id="q-band">How old is your child?</p>
+        <div class="choices two" role="radiogroup" aria-labelledby="q-band">
+          <label class="choice"><input type="radio" name="band" value="10-11"><span class="choice-tx">10–11</span><span class="check" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span></label>
+          <label class="choice"><input type="radio" name="band" value="12-13"><span class="choice-tx">12–13</span><span class="check" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span></label>
+          <label class="choice"><input type="radio" name="band" value="14-15"><span class="choice-tx">14–15</span><span class="check" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span></label>
+          <label class="choice"><input type="radio" name="band" value="16-17"><span class="choice-tx">16–17</span><span class="check" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span></label>
+        </div>
+      </div>
+
+      <div class="acc-pane" data-step="3" hidden>
+        <label class="field" for="acc-email">Your e-mail</label>
+        <input class="field-input" type="email" name="email" id="acc-email" autocomplete="email" placeholder="you@example.com">
+      </div>
+
+      <div class="acc-pane done" data-step="4" hidden>
+        <span class="done-check" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span>
+        <div class="cobrand" id="cobrand"><span class="bank-logo"><img id="cobrand-logo" src="brand/partners/bancastato/logo.svg" alt="BancaStato"></span><span class="divider" aria-hidden="true"></span><img src="brand/logo/bosco-logo.svg" alt="Bosco" width="96" height="26"></div>
+        <p class="done-msg" id="done-msg"></p>
+      </div>
+
+      <p class="acc-error" id="acc-error" aria-live="polite"></p>
+      <div class="sheet-actions">
+        <button type="button" class="btn btn-ghost" id="acc-back" hidden>Back</button>
+        <button type="submit" class="btn btn-primary" id="acc-next">Next</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="data/questions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
