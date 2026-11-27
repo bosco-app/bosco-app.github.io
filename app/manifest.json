@@ -1,0 +1,12 @@
+{
+  "name": "Bosco",
+  "short_name": "Bosco",
+  "start_url": "/app/",
+  "scope": "/app/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "/brand/logo/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/brand/logo/bosco-app-icon.png", "sizes": "1024x1024", "type": "image/png" }
+  ]
+}

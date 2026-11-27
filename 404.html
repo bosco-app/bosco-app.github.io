@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bosco: page not found</title>
+  <!-- GitHub Pages shows this page for every address that has no file. The app's web version (/app/,
+       tools/build_site.py) is a single page: an address inside it (a reload after "Change bank", a
+       home-screen app the phone reloads, a shared link) starts the app again, at the bank picker,
+       as the app does after a restart. -->
+  <script>
+    if (location.pathname.indexOf('/app/') === 0 && location.pathname !== '/app/') location.replace('/app/');
+  </script>
+  <!-- This page can show at any depth (/a/b/c), so its links start from the site's root. -->
+  <base href="/">
+  <link rel="icon" href="brand/logo/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="brand/logo/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="brand/logo/apple-touch-icon.png">
+  <link rel="stylesheet" href="brand/fonts.css">
+  <link rel="stylesheet" href="brand/tokens.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .missing { min-height: 100vh; max-width: 40rem; margin: 0 auto; padding: var(--space-6) clamp(16px, 4vw, 48px);
+               display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: var(--space-4); }
+    .missing h1, .missing p { margin: 0; }
+  </style>
+  <meta name="robots" content="noindex">
+</head>
+<body>
+  <main class="missing">
+    <a href="./"><img src="brand/logo/bosco-logo.svg" alt="Bosco: home" width="130" height="35"></a>
+    <h1>This page doesn't exist</h1>
+    <p class="lead">Check the address, or start again from the home page.</p>
+    <a class="btn btn-primary" href="./">Go to the home page</a>
+  </main>
+</body>
+</html>
