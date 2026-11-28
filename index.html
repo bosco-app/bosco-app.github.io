@@ -40,6 +40,7 @@
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5.5 5h13A2.5 2.5 0 0 1 21 7.5v7a2.5 2.5 0 0 1-2.5 2.5H12l-4.5 3.5V17h-2A2.5 2.5 0 0 1 3 14.5v-7A2.5 2.5 0 0 1 5.5 5z"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
     <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5.5 12h13"/></symbol>
+    <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="5.5" cy="15.5" r="3.5"/><circle cx="18.5" cy="15.5" r="3.5"/><path d="M5.5 15.5h5.5L8.6 9.2M5.5 15.5l3.1-6.3h6.6M11 15.5l4.2-6.3 3.3 6.3M8.6 9.2V7.4M7 7.4h3.2M15.2 9.2l-.7-2.2h2.3"/></symbol>
     <symbol id="coin" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M0 50a50 50 0 1 0 100 0a50 50 0 1 0-100 0ZM5.18 50a44.82 44.82 0 1 0 89.64 0a44.82 44.82 0 1 0-89.64 0ZM6.51 50a43.49 43.49 0 1 0 86.97 0a43.49 43.49 0 1 0-86.97 0Z"/></symbol>
     <symbol id="sparkle" viewBox="0 0 100 100"><path d="M50 0C59 41 59 41 100 50C59 59 59 59 50 100C41 59 41 59 0 50C41 41 41 41 50 0Z"/></symbol>
   </svg>
@@ -124,13 +125,18 @@
           </div>
         </div>
 
-        <!-- Live demo: the parent screen (an EXAMPLE bank, not a partner; fictional family, mock data) -->
+        <!-- Live demo: the parent screen (an EXAMPLE bank, not a partner; fictional family, mock data).
+             A scene in three planes (28.11.2026): the flat blue field at the back with its far decor, the phone
+             rising above the field's top edge, the pop-ups and a near coin in front (DESIGN.md §4, Depth). -->
         <div class="stage stage-blue" role="group" aria-label="Preview of the parent screen">
           <div class="scene hero-scene">
-            <span class="deco ring-deco" aria-hidden="true"></span>
-            <span class="deco pebble pebble-a" aria-hidden="true"></span>
-            <svg class="deco coin-deco coin-a" aria-hidden="true"><use href="#coin"/></svg>
-            <svg class="deco coin-deco coin-b" aria-hidden="true"><use href="#coin"/></svg>
+            <div class="stage-field" aria-hidden="true">
+              <span class="deco ring-deco ring-far depth-far"></span>
+              <span class="deco ring-deco depth-far"></span>
+              <span class="deco pebble pebble-a depth-far"></span>
+              <svg class="deco coin-deco coin-a depth-far"><use href="#coin"/></svg>
+            </div>
+            <svg class="deco coin-deco coin-b depth-near" aria-hidden="true"><use href="#coin"/></svg>
 
             <div class="phone">
               <div class="ph-screen">
@@ -150,7 +156,7 @@
                   <span class="ph-today" id="ph-today">+CHF 0.80 today</span>
                 </div>
                 <div class="ph-card ph-goal">
-                  <div class="ph-row"><span>Goal: bike</span><span class="num" id="ph-goal-text">CHF 186 of CHF 450</span></div>
+                  <div class="ph-row"><span class="ph-goal-name"><svg class="ic" aria-hidden="true"><use href="#i-bike"/></svg>Goal: bike</span><span class="num" id="ph-goal-text">CHF 186 of CHF 450</span></div>
                   <div class="bar parent"><span id="ph-goal-bar"></span></div>
                 </div>
                 <div class="ph-card ph-switch">
@@ -174,7 +180,7 @@
 
             <div class="float-card fc-ask bob" id="fc-ask">
               <div class="fc-ask-q" id="fc-ask-q">
-                <span class="fc-label">Request from Mia</span>
+                <span class="fc-label"><span class="avatar kid" aria-hidden="true">M</span>Request from Mia</span>
                 <b class="fc-ask-text"><span id="ask-text">Can I buy a football?</span> <span class="num" id="ask-amt">CHF 24.90</span></b>
                 <div class="fc-actions">
                   <button class="btn btn-primary btn-xs" id="ask-yes" type="button">Approve</button>
@@ -218,10 +224,23 @@
           </div>
         </div>
 
-        <!-- What a parent sees: the weekly learning report (mock data) -->
-        <div class="stage stage-mint reveal" role="img" aria-label="Example of a parent's weekly learning report: Mia, 11, finished 4 of 5 lessons and stayed under the 15-minute daily limit every day. This week's money talk: football boots that no longer fit, a need or a want?">
+        <!-- Two sides of one week (mock data), in layers (28.11.2026): at the back Mia's own lesson screen (the Kids
+             mood, with the coin buddy: DESIGN.md §6), in front what a parent sees, the weekly learning report -->
+        <div class="stage stage-mint reveal" role="img" aria-label="Example of Mia's week. Behind, Mia's own lesson screen with the coin buddy: lesson 4 of 5, needs vs. wants, complete: +10 XP and +5 points. In front, her parent's weekly learning report: Mia, 11, finished 4 of 5 lessons and stayed under the 15-minute daily limit every day. This week's money talk: football boots that no longer fit, a need or a want?">
           <div class="scene teach-scene">
-            <span class="deco pebble pebble-b" aria-hidden="true"></span>
+            <span class="deco pebble pebble-b depth-far" aria-hidden="true"></span>
+
+            <div class="kid-phone">
+              <div class="kp-screen">
+                <p class="kp-label">Lesson 4 of 5</p>
+                <svg class="buddy is-happy" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><circle class="bd-disc" cx="256" cy="256" r="256"/><path class="bd-coin" fill-rule="evenodd" d="M71.7 256a184.3 184.3 0 1 0 368.6 0a184.3 184.3 0 1 0-368.6 0ZM90.8 256a165.2 165.2 0 1 0 330.5 0a165.2 165.2 0 1 0-330.5 0ZM95.7 256a160.3 160.3 0 1 0 320.6 0a160.3 160.3 0 1 0-320.6 0Z"/><g class="bd-eyes"><ellipse cx="212.5" cy="240.6" rx="12.3" ry="18.4"/><ellipse cx="299.5" cy="240.6" rx="12.3" ry="18.4"/></g><path class="bd-line bd-eyes-happy" d="M196 248Q212.5 222 229 248M283 248Q299.5 222 316 248"/><ellipse class="bd-cheek" cx="179.2" cy="289.3" rx="20.5" ry="12.3"/><ellipse class="bd-cheek" cx="332.8" cy="289.3" rx="20.5" ry="12.3"/><path class="bd-line bd-mouth" d="M220.2 289.3Q256 325.1 291.8 289.3"/><path class="bd-line bd-mouth-happy" d="M210 286Q256 338 302 286"/><path class="bd-line bd-mouth-kind" d="M234 296Q256 308 278 296"/></svg>
+                <b class="kp-title">Needs vs. wants</b>
+                <span class="kp-done">Lesson complete</span>
+                <span class="kp-pills"><span class="kp-pill"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>+10 XP</span><span class="kp-pill"><span class="kp-coin" aria-hidden="true"></span>+5 points</span></span>
+                <ol class="kp-path" aria-hidden="true"><li class="done"></li><li class="done"></li><li class="done"></li><li class="done"></li><li></li></ol>
+                <span class="kp-btn">Next lesson</span>
+              </div>
+            </div>
 
             <div class="report">
               <div class="rp-head">
@@ -251,7 +270,6 @@
               <span class="fc-ic talk"><svg class="ic"><use href="#i-chat"/></svg></span>
               <span class="fc-tx"><small>Money talk · this week</small><b>Football boots that no longer fit: need or want?</b><small>Two minutes at dinner.</small></span>
             </div>
-            <span class="float-chip fc-points bob-2"><svg class="ic"><use href="#i-check"/></svg>Lesson complete · +10 XP · +5 points</span>
           </div>
         </div>
       </div>
@@ -274,6 +292,8 @@
             <div class="points" id="points-box" aria-live="polite"><span class="pt"><span class="xp-star" aria-hidden="true"><svg class="ic"><use href="#i-star"/></svg></span><span><b id="xp">0</b> XP</span></span><span class="pt"><span class="coin-dot" aria-hidden="true"></span><span><b id="points">0</b> points</span></span></div>
           </div>
           <div class="quiz-main">
+            <!-- the coin buddy hosts the quiz (the child's side, Kids mood: DESIGN.md §6); its face answers each pick -->
+            <span class="quiz-buddy" id="quiz-buddy" aria-hidden="true"><svg class="buddy" viewBox="0 0 512 512" focusable="false"><circle class="bd-disc" cx="256" cy="256" r="256"/><path class="bd-coin" fill-rule="evenodd" d="M71.7 256a184.3 184.3 0 1 0 368.6 0a184.3 184.3 0 1 0-368.6 0ZM90.8 256a165.2 165.2 0 1 0 330.5 0a165.2 165.2 0 1 0-330.5 0ZM95.7 256a160.3 160.3 0 1 0 320.6 0a160.3 160.3 0 1 0-320.6 0Z"/><g class="bd-eyes"><ellipse cx="212.5" cy="240.6" rx="12.3" ry="18.4"/><ellipse cx="299.5" cy="240.6" rx="12.3" ry="18.4"/></g><path class="bd-line bd-eyes-happy" d="M196 248Q212.5 222 229 248M283 248Q299.5 222 316 248"/><ellipse class="bd-cheek" cx="179.2" cy="289.3" rx="20.5" ry="12.3"/><ellipse class="bd-cheek" cx="332.8" cy="289.3" rx="20.5" ry="12.3"/><path class="bd-line bd-mouth" d="M220.2 289.3Q256 325.1 291.8 289.3"/><path class="bd-line bd-mouth-happy" d="M210 286Q256 338 302 286"/><path class="bd-line bd-mouth-kind" d="M234 296Q256 308 278 296"/></svg></span>
             <div class="q-top">
               <p class="q-count" id="q-count"></p>
               <div class="q-progress" aria-hidden="true"><span id="q-bar"></span></div>
@@ -339,7 +359,7 @@
         <!-- How it fits together — the same Bosco with each of the four EXAMPLE banks (not partners; CLAUDE.md rule 9) -->
         <div class="stage stage-cloud bank-stage reveal" role="group" aria-label="How Bosco fits between your bank and your family">
           <div class="scene flow-scene" id="flow">
-            <span class="deco pebble pebble-c" aria-hidden="true"></span>
+            <span class="deco pebble pebble-c depth-far" aria-hidden="true"></span>
             <div class="flow-pick" role="group" aria-label="Show it with an example bank">
               <span class="flow-pick-label">See it with</span>
               <button type="button" data-pick="bancastato" aria-pressed="true"><img src="brand/partners/bancastato/icon.png" alt="" width="20" height="20">BancaStato</button>
@@ -387,26 +407,39 @@
         </div>
       </div>
 
-      <!-- What Bosco does, in four photos (27.11.2026, staggered like TWINT's "in your daily life"); free stock photos, sources in assets/photos/README.md -->
+      <!-- What Bosco does, in four photos (27.11.2026, staggered like TWINT's "in your daily life"); free stock photos, sources in assets/photos/README.md.
+           Each photo carries the Bosco moment it shows, a small card stepping over the photo's edge (28.11.2026; mock data, the same family as the hero) -->
       <div class="wrap">
         <ul class="photo-cards">
           <li class="photo-card reveal">
-            <img src="assets/photos/families-round-ups.jpg" alt="A phone paying at a card reader next to a cup of coffee" width="1200" height="800" loading="lazy" decoding="async">
+            <div class="pc-media">
+              <img src="assets/photos/families-round-ups.jpg" alt="A phone paying at a card reader next to a cup of coffee" width="1200" height="800" loading="lazy" decoding="async">
+              <span class="pc-chip" aria-hidden="true"><span class="fc-ic up"><svg class="ic"><use href="#i-up"/></svg></span><span class="fc-tx"><b>+CHF 0.80 to Mia's savings</b><small>Coffee, CHF 3.60 · round-ups ×2</small></span></span>
+            </div>
             <h3>Round-ups</h3>
             <p>Card purchases round up. The change goes to your child's savings.</p>
           </li>
           <li class="photo-card reveal">
-            <img src="assets/photos/families-chores.jpg" alt="A child's and a parent's hands washing a cup at the kitchen tap" width="1200" height="800" loading="lazy" decoding="async">
+            <div class="pc-media">
+              <img src="assets/photos/families-chores.jpg" alt="A child's and a parent's hands washing a cup at the kitchen tap" width="1200" height="800" loading="lazy" decoding="async">
+              <span class="pc-chip" aria-hidden="true"><span class="fc-ic up"><svg class="ic"><use href="#i-check"/></svg></span><span class="fc-tx"><b>Dishes done: +CHF 2.00</b><small>Chore approved by Mum</small></span></span>
+            </div>
             <h3>Pocket money &amp; chores</h3>
             <p>Paid automatically, or earned with chores.</p>
           </li>
           <li class="photo-card reveal">
-            <img src="assets/photos/families-debit-card.jpg" alt="Hands holding a plain card over a card reader, seen from above" width="1200" height="800" loading="lazy" decoding="async">
+            <div class="pc-media">
+              <img src="assets/photos/families-debit-card.jpg" alt="Hands holding a plain card over a card reader, seen from above" width="1200" height="800" loading="lazy" decoding="async">
+              <span class="pc-chip" aria-hidden="true"><span class="fc-ic"><svg class="ic"><use href="#i-card"/></svg></span><span class="fc-tx"><b>CHF 15.80 left today</b><small>Bakery, CHF 4.20 · daily limit CHF 20</small></span></span>
+            </div>
             <h3>Their own debit card</h3>
             <p>From your bank, with limits you set.</p>
           </li>
           <li class="photo-card reveal">
-            <img src="assets/photos/families-in-charge.jpg" alt="Hands holding a phone on a sofa" width="1200" height="800" loading="lazy" decoding="async">
+            <div class="pc-media">
+              <img src="assets/photos/families-in-charge.jpg" alt="Hands holding a phone on a sofa" width="1200" height="800" loading="lazy" decoding="async">
+              <span class="pc-chip pc-ask" aria-hidden="true"><span class="fc-ic talk"><svg class="ic"><use href="#i-chat"/></svg></span><span class="fc-tx"><b>Mia asks: a football, CHF 24.90</b><span class="pc-btns"><span class="pc-btn yes">Approve</span><span class="pc-btn">Not now</span></span></span></span>
+            </div>
             <h3>You stay in charge</h3>
             <p>Every reward needs your OK.</p>
           </li>
@@ -428,25 +461,25 @@
             <span class="ben-ic" aria-hidden="true"><svg class="ic"><use href="#i-bank"/></svg></span>
             <h3>A youth account on its own</h3>
             <p>Most Swiss banks offer one from 10 or 12, usually free.</p>
-            <p class="why-plus"><b>Bosco adds</b>Lessons for their age, and tools for you.</p>
+            <p class="why-plus"><b><svg class="coin-svg" aria-hidden="true"><use href="#coin"/></svg>Bosco adds</b>Lessons for their age, and tools for you.</p>
           </article>
           <article class="ben why reveal">
             <span class="ben-ic" aria-hidden="true"><svg class="ic"><use href="#i-coin"/></svg></span>
             <h3>A pocket-money app</h3>
             <p>Pays pocket money, with parental controls.</p>
-            <p class="why-plus"><b>Bosco adds</b>A learning path from 10 to 17, and you never pay.</p>
+            <p class="why-plus"><b><svg class="coin-svg" aria-hidden="true"><use href="#coin"/></svg>Bosco adds</b>A learning path from 10 to 17, and you never pay.</p>
           </article>
           <article class="ben why reveal">
             <span class="ben-ic" aria-hidden="true"><svg class="ic"><use href="#i-card"/></svg></span>
             <h3>A teen banking app</h3>
             <p>Some open an account at 14 with no parental consent required.</p>
-            <p class="why-plus"><b>Bosco adds</b>You stay involved, and your teen gets more privacy as they grow.</p>
+            <p class="why-plus"><b><svg class="coin-svg" aria-hidden="true"><use href="#coin"/></svg>Bosco adds</b>You stay involved, and your teen gets more privacy as they grow.</p>
           </article>
           <article class="ben why reveal">
             <span class="ben-ic" aria-hidden="true"><svg class="ic"><use href="#i-book"/></svg></span>
             <h3>Money lessons at school</h3>
             <p>Free school games, played without real money.</p>
-            <p class="why-plus"><b>Bosco adds</b>Practice at home, with real money and with you.</p>
+            <p class="why-plus"><b><svg class="coin-svg" aria-hidden="true"><use href="#coin"/></svg>Bosco adds</b>Practice at home, with real money and with you.</p>
           </article>
         </div>
       </div>
@@ -490,16 +523,24 @@
       </div>
     </section>
 
-    <!-- ===== Closing call to action ===== -->
+    <!-- ===== Closing call to action, with the end of Mia's story: her bike goal reached (28.11.2026; mock data;
+         real progress, so it gets the page's one sparkle here: DESIGN.md §4.6). The goal card steps over the box's top edge. ===== -->
     <section class="cta-sec" aria-labelledby="cta-title">
       <div class="wrap">
-        <div class="cta reveal">
-          <span class="bosco-pattern is-frame" aria-hidden="true"></span>
-          <svg class="deco coin-deco coin-d" aria-hidden="true"><use href="#coin"/></svg>
-          <h2 id="cta-title">Ready to give your child a head start?</h2>
-          <p>Start with the bank you already trust.</p>
-          <div class="actions">
-            <button class="btn btn-sprout btn-lg js-open-account" type="button">Open an Account<svg class="ic ic-go" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <div class="cta-wrap reveal">
+          <div class="cta-goal" role="img" aria-label="Example: Mia's goal reached, a bike, CHF 450 of CHF 450 saved">
+            <span class="cta-goal-ic" aria-hidden="true"><svg class="ic"><use href="#i-bike"/></svg></span>
+            <span class="cta-goal-tx" aria-hidden="true"><small>Goal reached</small><b>Mia's bike</b><span class="bar"><span></span></span><small class="num">CHF 450 of CHF 450</small></span>
+            <svg class="cta-goal-spark" aria-hidden="true"><use href="#sparkle"/></svg>
+          </div>
+          <div class="cta">
+            <span class="bosco-pattern is-frame" aria-hidden="true"></span>
+            <svg class="deco coin-deco coin-d" aria-hidden="true"><use href="#coin"/></svg>
+            <h2 id="cta-title">Ready to give your child a head start?</h2>
+            <p>Start with the bank you already trust.</p>
+            <div class="actions">
+              <button class="btn btn-sprout btn-lg js-open-account" type="button">Open an Account<svg class="ic ic-go" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
           </div>
         </div>
       </div>

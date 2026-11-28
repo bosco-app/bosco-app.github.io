@@ -294,7 +294,14 @@
   var elText = $("#q-text"), elAns = $("#answers"), elFb = $("#feedback"), elNext = $("#next"), elNextLabel = $(".next-label", elNext),
       elCount = $("#q-count"), elPts = $("#points"), elXp = $("#xp"), elBar = $("#q-bar"), elBody = $("#q-body"), ptsBox = $("#points-box");
   var KEYS = ["A", "B", "C", "D"];
+  var buddy = $("#quiz-buddy");   // the coin buddy hosting the quiz: "happy" after a right answer, "kind" after a wrong one
 
+  function face(mood) {
+    if (!buddy) return;
+    buddy.classList.toggle("is-happy", mood === "happy");
+    buddy.classList.toggle("is-kind", mood === "kind");
+    if (mood === "happy" && !reduce) replay(buddy, "hop");
+  }
   function progress(done) { elBar.style.width = (list.length ? Math.min(1, done / list.length) * 100 : 0) + "%"; }
   function bandLabel(b) { return "age " + b.replace("-", "–"); }
   function makeButton(cls, html, onClick) {
@@ -309,6 +316,7 @@
     elFb.innerHTML = ""; elNext.hidden = true; elAns.innerHTML = "";
     if (!reduce) replay(elBody, "swap");
     if (!list.length) { elCount.textContent = ""; elText.textContent = "No questions found."; progress(0); return; }
+    face(idx >= list.length && right ? "happy" : "");
     if (idx >= list.length) {
       progress(list.length);
       elCount.textContent = "Well played";
@@ -340,11 +348,13 @@
       countTo(elPts, from, points, String);
       countTo(elXp, fromXp, xp, String);
       replay(ptsBox, "bump");
+      face("happy");
       fb.className = "fb";
       fb.innerHTML = "<b>Nice one! +" + XP_PER_RIGHT + " XP and +" + POINTS_PER_RIGHT + " points.</b> ";
     } else {
       btn.classList.add("wrong");
       buttons[q.answer].classList.add("right");
+      face("kind");
       fb.className = "fb warn";
       fb.innerHTML = "<b>Good try!</b> ";
     }

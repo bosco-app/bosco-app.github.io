@@ -327,10 +327,31 @@ html:not(.js) .more { display: none; }
   list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start;
   gap: clamp(20px, 2.6vw, 32px); margin: clamp(48px, 6vw, 88px) 0 0; padding: 0;
 }
-.photo-card { overflow: hidden; border-radius: var(--radius-l); background: var(--bosco-surface); box-shadow: var(--depth-raised); }
+.photo-card { overflow: hidden; border-radius: var(--radius-l); background: var(--bosco-surface); box-shadow: var(--depth-raised); container-type: inline-size; }
 .photo-card:nth-child(even) { margin-top: var(--pc-shift); }
 .photo-card img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--bosco-bg); }
-.photo-card h3 { margin: 22px 26px 6px; font-size: 22px; }
+.photo-card h3 { margin: 28px 26px 6px; font-size: 22px; }
+/* The Bosco moment in each photo (28.11.2026): a floating card across the photo's bottom edge, never on the title;
+   on a narrow card it stays inside the photo */
+.pc-media { position: relative; }
+.pc-chip {
+  position: absolute; z-index: 1; right: 20px; bottom: -22px; display: flex; align-items: center; gap: 12px;
+  max-width: calc(100% - 40px); padding: 11px 18px 11px 11px; font-size: 14px; line-height: 1.35;
+  border-radius: 20px; background: var(--bosco-surface); box-shadow: var(--depth-float);
+  transition: transform .4s cubic-bezier(.2,.8,.2,1);
+}
+.photo-card:hover .pc-chip { transform: translateY(-4px); }
+.pc-chip .fc-ic { width: 38px; height: 38px; border-radius: 13px; }
+.pc-chip .fc-ic .ic { width: 20px; height: 20px; }
+.pc-chip .fc-tx b { margin: 0; font-size: 15px; }
+.pc-chip .fc-tx small { font-size: 13px; }
+.pc-btns { display: flex; gap: 6px; margin-top: 7px; }
+.pc-btn { padding: 4px 12px; border: 1px solid var(--bosco-border); border-radius: var(--radius-pill); font-size: 12px; font-weight: 700; }
+.pc-btn.yes { color: var(--bosco-primary-contrast); background: var(--bosco-primary); border-color: var(--bosco-primary); }
+@container (max-width: 500px) {
+  .pc-chip { right: 14px; bottom: 14px; max-width: calc(100% - 28px); }
+  .photo-card h3 { margin-top: 22px; }
+}
 .photo-card p { margin: 0 26px 26px; color: var(--bosco-text-muted); }
 
 /* round-up calculator */
@@ -387,16 +408,23 @@ input[type="range"] { width: 100%; height: 32px; margin: 4px 0 10px; accent-colo
    A stage is a size container: everything in its scene is sized in em, and the
    scene's font size follows the stage width — so the demo scales as one piece. */
 .stage { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--radius-l); container-type: inline-size; }
-.stage-blue  { background: var(--bosco-secondary); }
+.stage-blue  { background: none; }   /* the hero's blue is its .stage-field (below), so the phone can rise above it */
 .stage-mint  { background: var(--bosco-sprout-tint); }
 .stage-cloud { background: var(--mood-panel); }
 .scene { position: relative; font-size: 13px; font-size: clamp(9.5px, 2.45cqw, 14px); line-height: 1.35; }
 .deco { position: absolute; pointer-events: none; }
 .pebble { border-radius: 58% 42% 55% 45% / 48% 56% 44% 52%; }
-.ring-deco { width: 30em; height: 30em; left: 57%; top: 5em; translate: -50% 0; border-radius: 50%; border: 2px solid var(--bosco-primary-contrast); opacity: .18; }
+
+/* The hero in three planes (28.11.2026, DESIGN.md §4 "Distance and overlap"): at the back the flat Bosco Blue field
+   with the far decor clipped to it (the farther, the fainter: two rings like the coin's, a pebble, a white coin);
+   in the middle the phone, rising above the field's top edge; in front the pop-ups and a near Sprout coin that sits
+   across the field's edge. */
+.stage-field { position: absolute; z-index: 0; inset: 6.4em 0 0; overflow: hidden; border-radius: var(--radius-l); background: var(--bosco-secondary); }
+.ring-deco { width: 30em; height: 30em; left: 57%; top: -1.4em; translate: -50% 0; border-radius: 50%; border: 2px solid var(--bosco-primary-contrast); opacity: .2; }
+.ring-far { width: 47em; height: 47em; top: -9.9em; opacity: .09; }
 .pebble-a { width: 24em; height: 19em; left: -7em; bottom: -6em; background: var(--bosco-primary); opacity: .55; }
 .coin-a { width: 2.8em; height: 2.8em; right: 1.4em; bottom: 9em; color: var(--bosco-primary-contrast); opacity: .25; }
-.coin-b { width: 2.2em; height: 2.2em; left: 3em; top: 9em; color: var(--bosco-accent); opacity: .9; }
+.coin-b { z-index: 4; width: 3.7em; height: 3.7em; left: 6%; top: 4.55em; color: var(--bosco-accent); }
 
 /* the phone */
 .hero-scene { height: 41em; }
@@ -454,6 +482,8 @@ input[type="range"] { width: 100%; height: 32px; margin: 4px 0 10px; accent-colo
 .ph-today.paused { color: var(--bosco-text-muted); background: var(--bosco-bg); }
 .ph-goal { margin-top: .65em; padding: .9em 1.1em 1em; }
 .ph-row { display: flex; justify-content: space-between; gap: .5em; margin-bottom: .55em; font-size: .82em; font-weight: 600; }
+.ph-goal-name { display: inline-flex; align-items: center; gap: .4em; }
+.ph-goal-name .ic { width: 1.45em; height: 1.45em; color: var(--bosco-primary); stroke-width: 1.8; }
 .bar { height: .7em; border-radius: var(--radius-pill); background: var(--bosco-border); overflow: hidden; }
 .bar > span { display: block; width: 41.4%; height: 100%; border-radius: inherit; background: var(--bosco-accent); transition: width 1s cubic-bezier(.2,.8,.2,1); }
 .bar.parent > span { background: var(--bosco-secondary); }
@@ -504,7 +534,8 @@ input[type="range"] { width: 100%; height: 32px; margin: 4px 0 10px; accent-colo
 }
 .fc-note.is-on { opacity: 1; transform: none; }
 .fc-ask { display: block; left: 1.4em; bottom: 2.2em; width: 15.5em; }
-.fc-label { display: block; margin-bottom: .3em; font-size: .72em; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--bosco-text-muted); }
+.fc-label { display: flex; align-items: center; gap: .6em; margin-bottom: .45em; font-size: .72em; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--bosco-text-muted); }
+.fc-label .avatar { width: 2.3em; height: 2.3em; font-size: 1.15em; letter-spacing: 0; }   /* Mia herself asks */
 .fc-ask-text { display: block; font-size: 1.02em; line-height: 1.3; }
 .fc-ask-text .num { white-space: nowrap; color: var(--bosco-primary); }
 .fc-actions { display: flex; gap: .5em; margin-top: .85em; }
@@ -515,13 +546,52 @@ input[type="range"] { width: 100%; height: 32px; margin: 4px 0 10px; accent-colo
 .fc-ask-done .tick .ic { width: 1em; height: 1em; }
 .fc-ask-done.no .tick { color: var(--bosco-primary); background: var(--bosco-sky-tint); }
 
-/* the weekly learning report */
-.teach-scene { height: 38.5em; }
+/* Teach: two sides of one week, in layers (28.11.2026). At the back Mia's own lesson screen in the Kids mood
+   (Mint, Sprout, the coin buddy: DESIGN.md §6), raised; in front what her parent sees, the weekly learning report,
+   floating; the money talk and the lesson's XP and points in front of both. */
+.teach-scene { height: 40em; }
 .pebble-b { width: 22em; height: 17em; right: -6em; bottom: -5em; background: var(--bosco-accent); opacity: .45; }
+.kid-phone {
+  position: absolute; z-index: 1; left: 2em; top: 2.4em; width: 17em; padding: .55em;
+  border-radius: 2.7em; background: var(--bosco-surface); box-shadow: var(--depth-raised);
+}
+.kp-screen {   /* the lesson-complete screen; its content keeps to the left, where the report doesn't cover it */
+  display: flex; flex-direction: column; align-items: flex-start; gap: .7em; min-height: 29.5em;
+  padding: 2.4em 1.3em 1.5em; border-radius: 2.2em; background: var(--bosco-sprout-tint);
+}
+.kp-label { margin: 0; font-size: .74em; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--bosco-success); }
+.kp-screen .buddy { width: 6.6em; height: 6.6em; margin: .4em 0 .3em; }
+.kp-title { font: 800 1.5em/1.1 var(--font-heading); letter-spacing: -.02em; }
+.kp-done { margin-top: -.45em; font-size: .86em; font-weight: 600; color: var(--bosco-text-muted); }
+.kp-pills { display: flex; flex-wrap: wrap; gap: .4em; margin-top: .3em; }   /* XP first, then points (DESIGN.md §5) */
+.kp-pill {
+  display: inline-flex; align-items: center; gap: .4em; padding: .38em .8em .38em .45em; border-radius: var(--radius-pill);
+  font-size: .84em; font-weight: 700; background: var(--bosco-surface); box-shadow: var(--shadow-1);
+}
+.kp-pill .ic { width: 1.35em; height: 1.35em; color: var(--bosco-success); stroke-width: 2.4; }
+.kp-coin { width: 1.35em; height: 1.35em; border-radius: 50%; background: var(--bosco-accent); box-shadow: inset 0 0 0 .16em var(--bosco-accent), inset 0 0 0 .25em var(--bosco-surface); }
+.kp-path { list-style: none; display: flex; align-items: center; gap: .45em; margin: .5em 0 0; padding: 0; }
+.kp-path li { width: 1.35em; height: 1.35em; border-radius: 50%; background: var(--bosco-surface); box-shadow: inset 0 0 0 2px var(--bosco-border); }
+.kp-path li.done { background: var(--bosco-accent); box-shadow: inset 0 0 0 .2em var(--bosco-accent), inset 0 0 0 .3em var(--bosco-surface); }   /* the Coin */
+.kp-btn {
+  display: inline-flex; align-items: center; min-height: 2.9em; margin-top: auto; padding: 0 1.25em;
+  border-radius: var(--radius-pill); font-size: .9em; font-weight: 700; color: var(--bosco-text); background: var(--bosco-accent);
+}
 .report {
-  position: absolute; z-index: 2; left: 2.2em; top: 4.4em; width: 25.5em; padding: 1.35em 1.5em 1.4em;
+  position: absolute; z-index: 2; right: 1.6em; top: 5.4em; width: 24.6em; padding: 1.35em 1.5em 1.4em;
   border-radius: 1.8em; background: var(--bosco-surface); box-shadow: var(--depth-float);
 }
+
+/* The coin buddy (DESIGN.md §6, Kids mood): the same shapes as brand/logo/coin-buddy.svg, coloured from the tokens.
+   Faces: as drawn, happy (closed eyes, a wide smile) or kind (a small smile, the head tilted: "good try"). */
+.buddy { display: block; overflow: visible; }
+.bd-disc { fill: var(--bosco-secondary); }
+.bd-coin { fill: var(--bosco-surface); }
+.bd-eyes { fill: var(--bosco-text); }
+.bd-cheek { fill: var(--bosco-accent); }
+.bd-line { fill: none; stroke: var(--bosco-text); stroke-width: 11.3; stroke-linecap: round; }
+.bd-eyes-happy, .bd-mouth-happy, .bd-mouth-kind, .is-happy .bd-eyes, .is-happy .bd-mouth, .is-kind .bd-mouth { display: none; }
+.is-happy .bd-eyes-happy, .is-happy .bd-mouth-happy, .is-kind .bd-mouth-kind { display: inline; }
 .rp-head { display: flex; align-items: center; gap: .8em; }
 .rp-who { flex: 1; min-width: 0; }
 .rp-who b { display: block; font: 700 1.15em/1.2 var(--font-heading); }
@@ -552,14 +622,8 @@ input[type="range"] { width: 100%; height: 32px; margin: 4px 0 10px; accent-colo
 .rp-skills .tick { width: 1.65em; height: 1.65em; }
 .rp-skills .tick .ic { width: 1em; height: 1em; }
 .rp-skills .tick.next { color: var(--bosco-primary); background: var(--bosco-sky-tint); }
-.fc-talk { right: 1.8em; bottom: 2.4em; width: 18.5em; }
+.fc-talk { right: 1.2em; bottom: 1.4em; width: 18.5em; }
 .fc-ic.talk { color: var(--bosco-text); background: var(--bosco-accent); }
-.float-chip {
-  position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: .5em; padding: .65em 1.05em;
-  border-radius: var(--radius-pill); font-size: .9em; font-weight: 700; color: var(--bosco-text); background: var(--bosco-accent); box-shadow: var(--depth-raised);
-}
-.float-chip .ic { width: 1.15em; height: 1.15em; stroke-width: 2.6; }
-.fc-points { top: 1.6em; right: 1.8em; }
 
 /* how it fits together: bank → Bosco → family */
 .flow-scene { padding: 2.4em 2em 2.8em; }
@@ -661,8 +725,18 @@ input[type="range"] { width: 100%; height: 32px; margin: 4px 0 10px; accent-colo
 }
 .points.bump { animation: bump .55s cubic-bezier(.3,1.5,.5,1); }
 @keyframes bump { 40% { transform: scale(1.08); } }
-.quiz-main { display: flex; flex-direction: column; min-height: 440px; padding: clamp(20px, 3vw, 36px); border-radius: var(--radius-l); background: var(--bosco-bg); box-shadow: var(--shadow-inset); }
-.q-top { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+.quiz-main { position: relative; display: flex; flex-direction: column; min-height: 440px; padding: clamp(20px, 3vw, 36px); border-radius: var(--radius-l); background: var(--bosco-bg); box-shadow: var(--shadow-inset); }
+.q-top { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; padding-right: 88px; }
+/* the coin buddy hosts the quiz (28.11.2026): it sits on the panel's top edge, smiles at a right answer
+   and tilts its head kindly at a wrong one (script.js) */
+.quiz-buddy {
+  position: absolute; z-index: 1; top: -36px; right: 24px; width: 80px; height: 80px; border-radius: 50%;
+  box-shadow: var(--depth-raised);
+}
+.quiz-buddy .buddy { width: 100%; height: 100%; transition: transform .45s cubic-bezier(.3,1.4,.5,1); }
+.quiz-buddy.is-kind .buddy { transform: rotate(-10deg); }
+.quiz-buddy.hop { animation: hop .6s cubic-bezier(.3,1.5,.5,1); }
+@keyframes hop { 35% { transform: translateY(-10px); } }
 .q-count { flex: none; margin: 0; font-size: var(--font-size-label); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--bosco-text-muted); }
 .q-progress { flex: 1; height: 8px; border-radius: var(--radius-pill); background: var(--bosco-border); overflow: hidden; }
 .q-progress span { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--bosco-secondary); transition: width .7s cubic-bezier(.2,.8,.2,1); }
@@ -697,17 +771,23 @@ input[type="range"] { width: 100%; height: 32px; margin: 4px 0 10px; accent-colo
 .quiz-fine { grid-column: 1 / -1; margin: 0; }
 
 /* ---------------------------------------------------------------- why Bosco: four alternatives, what Bosco adds (no company names) */
-.ben.why { display: flex; flex-direction: column; box-shadow: var(--depth-raised); }   /* the four comparisons are the section's content: raised */
-.ben.why:hover { box-shadow: var(--depth-float); }
-.ben.why > p { margin-bottom: 16px; }
-.ben .why-plus {   /* a Cloud panel inside the card (DESIGN.md §5) */
-  margin: auto 0 0; padding: 14px 16px; border-radius: var(--radius-m);
-  font-size: 16px; line-height: 1.5; color: var(--bosco-text); background: var(--bosco-sky-tint);
+/* Each option on its own rests on the band; what Bosco adds is a layer on top of it (28.11.2026): a Cloud panel
+   floating over the card's bottom edge (DESIGN.md §4 "Distance and overlap") */
+#why .bens.four { row-gap: 48px; }   /* room for the panels that hang over each card's edge */
+.ben.why { display: flex; flex-direction: column; padding-bottom: 0; box-shadow: var(--shadow-1); }
+.ben.why:hover { box-shadow: var(--depth-raised); }
+.ben.why > p:not(.why-plus) { margin-bottom: 18px; }
+.ben .why-plus {   /* a Cloud panel (DESIGN.md §5), lifted off the card */
+  position: relative; margin: auto 0 -24px; padding: 14px 16px; border-radius: var(--radius-m);
+  font-size: 16px; line-height: 1.5; color: var(--bosco-text); background: var(--bosco-sky-tint); box-shadow: var(--depth-float);
+  transition: transform .35s cubic-bezier(.2,.8,.2,1);
 }
+.ben.why:hover .why-plus { transform: translateY(-3px); }
 .why-plus b {
-  display: block; margin-bottom: 4px;
+  display: flex; align-items: center; gap: 7px; margin-bottom: 4px;
   font-size: var(--font-size-label); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--bosco-primary);
 }
+.why-plus .coin-svg { width: 17px; height: 17px; color: var(--bosco-secondary); }
 
 /* ---------------------------------------------------------------- FAQ: native <details>, no JavaScript */
 .faq-wrap { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
@@ -746,6 +826,27 @@ input[type="range"] { width: 100%; height: 32px; margin: 4px 0 10px; accent-colo
   --pattern-ink: var(--mood-action-contrast); --pattern-strength: .14; --pattern-size: 30px; --pattern-frame: clamp(18px, 2.4vw, 28px);
 }
 .coin-d { z-index: -1; width: 48px; height: 48px; right: 36px; top: 32px; color: var(--bosco-accent); }
+/* the end of Mia's story (28.11.2026): her goal reached, a card stepping over the box's top edge, with the page's
+   one sparkle (real progress, DESIGN.md §4.6) */
+.cta-wrap { position: relative; }
+.cta-wrap .cta { padding-top: calc(clamp(48px, 7vw, 96px) + 26px); }
+.cta-goal {
+  position: absolute; z-index: 2; top: 0; left: 50%; translate: -50% -50%;
+  display: flex; align-items: center; gap: 14px; width: max-content; max-width: calc(100% - 32px);
+  padding: 12px 24px 12px 12px; border-radius: var(--radius-m); background: var(--bosco-surface); box-shadow: var(--depth-float);
+}
+.cta-goal-ic {   /* the Coin, with the bike */
+  display: grid; place-items: center; flex: none; width: 54px; height: 54px; border-radius: 50%; color: var(--bosco-text);
+  background: var(--bosco-accent); box-shadow: inset 0 0 0 4px var(--bosco-accent), inset 0 0 0 6px var(--bosco-surface);
+}
+.cta-goal-ic .ic { width: 28px; height: 28px; stroke-width: 1.8; }
+.cta-goal-tx { display: grid; gap: 1px; min-width: 200px; text-align: left; }
+.cta-goal-tx small { font-size: 13px; font-weight: 700; color: var(--bosco-success); }
+.cta-goal-tx b { font: 800 19px/1.2 var(--font-heading); letter-spacing: -.01em; }
+.cta-goal-tx .bar { height: 8px; margin: 6px 0 3px; }
+.cta-goal-tx .bar > span { width: 100%; }
+.cta-goal-tx .num { font-weight: 600; color: var(--bosco-text-muted); }
+.cta-goal-spark { position: absolute; top: -13px; right: -13px; width: 30px; height: 30px; fill: currentColor; color: var(--bosco-accent); }
 
 /* ---------------------------------------------------------------- footer (the page's one dark band) */
 .foot {
@@ -844,9 +945,18 @@ input[type="range"] { width: 100%; height: 32px; margin: 4px 0 10px; accent-colo
   .js .reveal.is-in { opacity: 1; transform: none; }
   .js .stage:not(.is-in) .rp-bar i { height: 0; }
   .bob { animation: bob 7s ease-in-out infinite; }
-  .bob-2 { animation: bob 8s ease-in-out -3s infinite; }
+  /* depth as you scroll (28.11.2026): each section's far decor drifts a little behind the page and the near coin
+     a little ahead of it, so the planes separate. Only where the browser ties animations to scrolling; with
+     "reduce motion" nothing moves. */
+  @supports (view-timeline-name: --scene) {
+    .hero, #teach, #what { view-timeline: --scene block; }
+    .depth-far { animation: depth-far linear both; animation-timeline: --scene; }
+    .depth-near { animation: depth-near linear both; animation-timeline: --scene; }
+  }
 }
 @keyframes bob { 50% { translate: 0 -6px; } }
+@keyframes depth-far { from { transform: translateY(-1.5em); } to { transform: translateY(1.5em); } }
+@keyframes depth-near { from { transform: translateY(2.6em); } to { transform: translateY(-2.6em); } }
 @keyframes hero-in { from { opacity: 0; transform: translateY(18px); } }
 @media print {
   .reveal, .hero .copy, .hero .stage { opacity: 1 !important; transform: none !important; animation: none !important; }
@@ -903,14 +1013,18 @@ input[type="range"] { width: 100%; height: 32px; margin: 4px 0 10px; accent-colo
   .foot-in { grid-template-columns: 1fr; }
   .answer { font-size: 16px; }
   .coin-d { display: none; }
+  .quiz-buddy { top: -28px; right: 16px; width: 60px; height: 60px; }   /* phones: a smaller host, so the progress bar keeps its room */
+  .q-top { padding-right: 62px; }
 }
 @container (max-width: 470px) {
   .phone { left: 62%; }
   .fc-note { left: 62%; }
   .fc-ask { left: 1em; bottom: 1.6em; width: 15em; }
-  .teach-scene { height: 40em; }
-  .report { left: 1.2em; width: calc(100% - 2.4em); }
-  .fc-talk { right: 1.2em; width: 17em; }
-  .fc-points { right: 1.2em; }
+  /* Teach on a phone: Mia's screen at the top left, the report lower down, over its bottom half */
+  .teach-scene { height: 54em; }
+  .kid-phone { left: 1.2em; top: 1.4em; width: 16em; }
+  .kp-btn { visibility: hidden; }   /* under the report here: no sliver of it at the report's edge */
+  .report { right: 1.2em; top: 23.4em; width: calc(100% - 4.4em); }
+  .fc-talk { right: 1.2em; bottom: 1.2em; width: 17em; }
   .flow-scene { padding: 1.8em 1.2em 2.2em; }
 }
