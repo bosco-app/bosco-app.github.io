@@ -236,12 +236,8 @@ html:not(.js) .pp-next { display: none; }
 /* ---------------------------------------------------------------- what the bank gets */
 .ideas-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: clamp(40px, 5vw, 64px) 0 0; }
 .ideas-head h3 { margin: 0; font-size: clamp(24px, 2.4vw, 32px); font-weight: 800; letter-spacing: -0.025em; }
-.idea-chip {
-  padding: 6px 14px; border-radius: var(--radius-pill); font-size: var(--font-size-label); font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
-  color: var(--bosco-text); background: var(--bosco-sprout-tint);
-}
-.ideas-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }   /* the six ideas, behind "Learn more" since 27.11.2026: three a row */
-.ideas-list .f-ic { color: var(--bosco-success); background: var(--bosco-sprout-tint); }   /* ideas keep their Sprout look */
+.ideas-list { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--space-4); }   /* "Also in our plan": three, in the open since 01.12.2026 */
+.ideas-list .f-ic { color: var(--bosco-success); background: var(--bosco-sprout-tint); }   /* they keep their Sprout look */
 
 /* ---------------------------------------------------------------- how we plug in (inside How it works since 27.11.2026) */
 .plug { margin-top: clamp(40px, 5vw, 64px); }
